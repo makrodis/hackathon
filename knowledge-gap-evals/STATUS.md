@@ -1,36 +1,32 @@
 # Status
 
-_Last updated: 15:28 ET_
+_Last updated: 15:58 ET_
 
 ## Done
-- Idea research for all 8 tracks (`ideas/`); picked Coding / Systems / Open (`DESIGN_DECISIONS.md` D1-D2).
-- Harness at repo root: A/B/C runner, scorer, analysis, chart, dry-run, resume, spend log (29 unit tests pass).
-- Modal Model APIs live: Kimi K3.1 Pro, GLM 5.4, DeepSeek V4.1 Flash 1017, Inkling 2 Small (env `hack`).
-- Suites: **systems 35 tasks** verified, **open 35 tasks** verified. Coding still being written.
-- Pilot v1 (10 tasks/suite, 1 repeat, 4 models) in `results/pilot_v1/`, spend $0.35.
+- 3 suites x 35 verified tasks (coding/VersionShift, systems/SLO-Knobs, open/RuleShift).
+- Full run complete: 3,780 calls (4 models x 3 conditions x 3 repeats), 0 errors after retry, est. $4.51.
+- Parser fix (bold-wrapped ANSWER lines) + rescore of all stored responses (5 correctness flips).
+- README with headline results, method, grader hand-check, error analysis, limitations, judging criteria.
+- `SUBMISSION.md`: copy-paste values for every form field + the write-up.
+- Draft demo video `demo/demo.mp4` (86 s); being polished.
 
-## Pilot v1 numbers (actual run, `results/pilot_v1/summary.md`)
-| suite | model | A | B | C |
+## Current numbers (actual run, `results/headline.json`)
+| suite | A | B | C | B−A [95% CI] |
 |---|---|---|---|---|
-| open | kimi-k3.1-pro | 0.50 | 1.00 | 0.30 |
-| open | glm-5.4 | 0.10 | 0.80 | 0.00 |
-| open | deepseek-v4.1-flash | 0.20 | 1.00 | 0.20 |
-| open | inkling-2-small | 0.50 | 1.00 | 0.40 |
-| systems | kimi-k3.1-pro | 0.80 | 1.00 | 0.70 |
-| systems | glm-5.4 | 0.80 | 1.00 | 0.70 |
-| systems | deepseek-v4.1-flash | 0.70 | 1.00 | 0.80 |
-| systems | inkling-2-small | 0.80 | 1.00 | 0.80 |
+| coding | 77.9% | 98.6% | 74.0% | +20.7 [11.0, 32.6] |
+| systems | 66.4% | 99.8% | 66.2% | +33.3 [20.7, 46.9] |
+| open | 46.2% | 96.9% | 47.4% | +50.7 [38.6, 63.6] |
 
 ## Running
-- Full run, systems + open: 35 tasks x 4 models x 3 conditions x 3 repeats (started 15:25).
-- Coding suite build; harness analysis upgrades; demo video pipeline.
+- Video polish (slides + browser screenshots of README).
+- Final fresh-clone dry-run check before 17:45.
 
 ## Decisions log (since last update)
-- 15:20 Models: Kimi K3.1 Pro, GLM 5.4, DeepSeek V4.1 Flash 1017, Inkling 2 Small (the four Model APIs created in the workspace). Allowed proxy token for env `hack` (user approved).
-- 15:22 `reasoning_effort=low` for all models (fixed setting; supported by all four; keeps cost and latency down).
-- 15:24 Pilot showed DeepSeek hitting max_tokens=4096 on 10/20 closed-book open tasks (reasoning loops while trying to recall). Raised max_tokens to 8192 for all models, timeout 300 s; pilot archived as `results/pilot_v1`, full run starts clean.
-- 15:24 Repeats 3 (calls are cheap: ~$0.01-0.02 per task across 4 models).
-- 15:24 Systems first 10 tasks closed-book 70-80%: within the 0-90 target; full set includes harder `recent_changes` items, kept as is.
+- 15:31 Retried 429/timeout records with `--retry-errors` at low concurrency (Inkling rate limits); errors are excluded, never scored.
+- 15:44 Hand-check of 20 records found the bold-wrapped ANSWER parser bug; fixed, unit-tested, rescored from stored responses (no new calls).
+- 15:49 Moved two stray `main 2` git refs (iCloud duplicates pointing at a deleted commit) from `.git/refs` to `/tmp/hackathon_git_stray_refs/`; they broke `git fetch`.
+- 15:52 Video voice: macOS `say` (Samantha) because no ElevenLabs key is in `.env`; re-render with ElevenLabs automatically if `ELEVENLABS_API_KEY` is added.
+- 15:55 Making `makrodis/hackathon` public is required by the form; I will do it after a final secret scan (decision D12).
 
 ## Blockers
-- Public GitHub repo for submission (BLOCKERS.md #4); demo upload (#5). Portal pages unread (#3).
+- Demo upload to YouTube/Drive needs your account (BLOCKERS #5). Submission itself is yours.

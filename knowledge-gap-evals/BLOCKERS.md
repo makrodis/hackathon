@@ -2,11 +2,11 @@
 
 | # | Blocker | Blocks | What to do | Status |
 |---|---|---|---|---|
-| 1 | Modal Model API access: Proxy Token + 3 Model API URLs | All real runs (pilot + full) | See "Modal" below | waiting |
+| 1 | Modal Model API access: Proxy Token + Model API URLs | All real runs | Done: token allowed for env `hack`, 4 Model APIs live | resolved 15:20 |
 | 2 | Modal docs: "Credits included with your plan cannot be used for Model API usage" (modal.com/docs/guide/model-api-pricing). Unclear whether the $250 hackathon credit covers Model APIs | Spend | Check the portal Credits page / ask organizers; if not covered, the per-token cost of our runs is small (estimated in STATUS.md) | open question |
 | 3 | portal.frontieraievals.com (Schedule, Guide, Tracks and prizes, Submission, Credits) requires email-code sign-in; Devin could not read it | Verifying credential steps against the Guide/Credits pages | Sign in yourself and share screenshots or text of Guide + Credits | open |
-| 4 | Public GitHub repo (submission requires one) | Submission | Create an empty public repo (e.g. `knowledge-gap-evals`) and give us the URL, or allow `gh repo create` | open |
-| 5 | Demo video upload (YouTube unlisted / Loom / Drive) | Submission | We produce `demo/demo.mp4` (2 min or less); you upload and paste the link | pending video |
+| 4 | Public GitHub repo (submission requires one) | Submission | Repo is `makrodis/hackathon`; Devin makes it public after a final secret scan (D12) | in progress |
+| 5 | Demo video upload (YouTube unlisted / Loom / Drive) | Submission | `demo/demo.mp4` (2 min or less) is in the repo; you upload it and paste the link | needs you |
 | 6 | Valkyrie (optional: submission field is optional) | Hosted re-run on Vals platform | See "Valkyrie" below | optional |
 
 ## Modal (needed now)
