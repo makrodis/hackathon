@@ -1,0 +1,85 @@
+You are an independent fact verifier for an evaluation dataset. For EACH task below, answer the question using ONLY what the official source page(s) currently say. You MUST open each source_url (and any additional_source_urls) and read the relevant section. If WebFetch fails (e.g. 403 on docs.aws.amazon.com), use Bash with: curl -sL -A "Mozilla/5.0" URL | w3m -dump -T text/html -cols 200 | grep -i -n -C3 KEYWORD
+Do not rely on memory; docs may have changed recently, and the page wins over memory. Apply any assumptions stated in the question exactly. For choice tasks answer with the letter; for number tasks answer with a number.
+Output: after your work, print ONLY a JSON array (no markdown fences) on the final lines, one object per task: {"id": ..., "verifier_answer": ..., "evidence": "<short quote/paraphrase of the page text you used>", "concerns": "<any ambiguity, or empty>"}.
+
+TASKS:
+[
+ {
+  "id": "systems-001",
+  "question": "A Kubernetes HorizontalPodAutoscaler (autoscaling/v2) scales a Deployment on average CPU utilization with a target of 60%. It has no `behavior` section and no per-HPA tolerance set, and the kube-controller-manager runs with default flags. The Deployment currently has 12 ready replicas, all with fresh metrics, and average CPU utilization is steady at 65%. Ignoring stabilization windows, how many replicas will the HPA set as desired on its next sync? Answer with an integer.",
+  "answer_type": "number",
+  "source_url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
+ },
+ {
+  "id": "systems-002",
+  "question": "A Kubernetes HPA (autoscaling/v2) has no `behavior` section, so all default scaling behavior applies. Its Deployment has 3 replicas and a sudden traffic spike makes the metric-based recommendation jump to 40 replicas (maxReplicas is 50). What is the largest replica count the HPA can set in its first scale-up step (i.e. within the first scale-up policy period)? Answer with an integer.",
+  "answer_type": "number",
+  "source_url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
+ },
+ {
+  "id": "systems-003",
+  "question": "A Kubernetes HPA (autoscaling/v2) runs a Deployment at 10 replicas. Its `behavior` section only sets `scaleDown.policies: [{type: Pods, value: 1, periodSeconds: 60}]`; nothing else (no stabilizationWindowSeconds) is set. At t=0 load drops and from then on every recommendation is 4 replicas. Assume metrics and syncs are instantaneous, the first reduction happens exactly when the stabilization window allows it, and each later reduction happens exactly when the policy allows it. At what time t (seconds) does the Deployment first reach 4 replicas? Answer with an integer.",
+  "answer_type": "number",
+  "source_url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
+ },
+ {
+  "id": "systems-004",
+  "question": "A Kubernetes Deployment with `replicas: 6` uses the default RollingUpdate strategy (no maxSurge / maxUnavailable specified). During a rollout, what is the minimum number of pods that the Deployment controller guarantees stay available? Answer with an integer.",
+  "answer_type": "number",
+  "source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+ },
+ {
+  "id": "systems-005",
+  "question": "A Modal Function is deployed with default autoscaling settings (no min_containers, buffer_containers or scaledown_window set) and receives requests one at a time. Each request takes 1 second. Requests arrive at t = 0, 40, 130, 175 and 300 seconds. Assume exactly one container serves all requests when warm, and that an idle container shuts down once it has been idle for a full scaledown window (and not earlier). How many cold starts (new containers) occur in total, counting the first one at t=0? Answer with an integer.",
+  "answer_type": "number",
+  "source_url": "https://modal.com/docs/guide/cold-start"
+ },
+ {
+  "id": "systems-006",
+  "question": "A Google Cloud Run service is created for the first time with `gcloud run deploy`, with --cpu=4 and --max-instances=5, and the concurrency flag is not set. Under Cloud Run's documented default, what is the maximum number of requests the service can process simultaneously across all instances? Answer with an integer.",
+  "answer_type": "number",
+  "source_url": "https://cloud.google.com/run/docs/about-concurrency"
+ },
+ {
+  "id": "systems-007",
+  "question": "You run an I/O-bound Modal Function decorated with @modal.concurrent(max_inputs=50) and no max_containers set. Assume your workspace plan's account-wide container and GPU limits are high enough not to matter. What is the maximum number of inputs this single Function can be processing at the same moment? Answer with an integer.",
+  "answer_type": "number",
+  "source_url": "https://modal.com/docs/guide/scale"
+ },
+ {
+  "id": "systems-008",
+  "question": "An AWS Lambda function (standard on-demand function, no reserved or provisioned concurrency, account concurrency quota far above demand) is steadily running 2,000 concurrent executions when traffic jumps and needs 6,500 concurrent executions. Treat Lambda's per-function concurrency scaling rate as being replenished continuously and evenly, and assume requests keep increasing. What is the minimum number of seconds before the function can be running 6,500 concurrent executions? Answer with an integer.",
+  "answer_type": "number",
+  "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.html"
+ },
+ {
+  "id": "systems-009",
+  "question": "A provisioned-mode Amazon Kinesis Data Stream must ingest 4,500 records per second, each record 400 bytes, spread evenly across partition keys. Using the per-shard write limits, what is the minimum number of shards needed? Answer with an integer.",
+  "answer_type": "number",
+  "source_url": "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html"
+ },
+ {
+  "id": "systems-010",
+  "question": "An Amazon DynamoDB table in on-demand mode receives writes that all use the same partition key value (no sort-key sharding, no write sharding). Each item is 2.5 KB. Ignoring transactions and indexes, what is the maximum sustained number of item writes per second for that single partition key before throttling, according to the documented per-partition limit? Answer with an integer (round down).",
+  "answer_type": "number",
+  "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html"
+ },
+ {
+  "id": "systems-011",
+  "question": "One AWS Lambda function has two separate event source mappings, each reading its own Amazon SQS standard queue. Provisioned mode is not enabled and no maximum concurrency is set on either mapping. The function has no reserved concurrency and the account concurrency quota has been raised to 5,000. Both queues build up large backlogs at the same time. What is the maximum total number of concurrent invocations of the function that the two mappings can drive together? Answer with an integer.",
+  "answer_type": "number",
+  "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html"
+ },
+ {
+  "id": "systems-012",
+  "question": "A REST API in Amazon API Gateway (Lambda proxy integration, synchronous) receives a client POST whose JSON request body is 8 MB. Which statement describes what happens?",
+  "answer_type": "choice",
+  "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+  "choices": {
+   "A": "It succeeds: API Gateway REST APIs and synchronous Lambda invocations both accept 10 MB.",
+   "B": "API Gateway rejects it before invoking Lambda, because REST API payloads are capped at 6 MB.",
+   "C": "API Gateway accepts it, but the synchronous Lambda invocation fails because the Lambda request payload limit is lower than 8 MB.",
+   "D": "It succeeds only if the API is regional; edge-optimized APIs cap payloads at 256 KB."
+  }
+ }
+]
