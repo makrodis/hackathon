@@ -30,6 +30,33 @@ class TestParseAnswer(unittest.TestCase):
         r = score.parse_answer("reasoning blah\nANSWER: 42")
         self.assertEqual(r, "42")
 
+    def test_bold_wrapped_line(self):
+        # seen in the wild: **ANSWER: [inf]**
+        self.assertEqual(score.parse_answer("**ANSWER: [inf]**"), "[inf]")
+
+    def test_bold_marker_inside(self):
+        self.assertEqual(score.parse_answer("**ANSWER:** 37250"), "37250")
+
+    def test_bold_wrapped_value(self):
+        self.assertEqual(score.parse_answer("ANSWER: **B**"), "B")
+
+    def test_mixed_case(self):
+        self.assertEqual(score.parse_answer("Answer: B"), "B")
+
+    def test_blockquote_and_heading(self):
+        self.assertEqual(score.parse_answer("> ANSWER: x"), "x")
+        self.assertEqual(score.parse_answer("## ANSWER: x"), "x")
+
+    def test_backtick_wrapped(self):
+        self.assertEqual(score.parse_answer("`ANSWER: x`"), "x")
+
+    def test_last_answer_still_wins_with_wrappers(self):
+        r = score.parse_answer("**ANSWER: nope**\nAnswer: B")
+        self.assertEqual(r, "B")
+
+    def test_answered_does_not_match(self):
+        self.assertIsNone(score.parse_answer("I answered: B earlier"))
+
 
 class TestNormalize(unittest.TestCase):
     def test_punct_case_whitespace(self):

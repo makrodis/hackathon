@@ -40,6 +40,9 @@ echo "=== 1/3 validate ==="
 echo "=== 2/3 run ==="
 "$PY" -m eval.run $DRY ${SUITES[@]+"${SUITES[@]}"} ${RUNARGS[@]+"${RUNARGS[@]}"} || exit $?
 
+echo "=== 2.5/3 rescore ==="
+"$PY" -m eval.rescore $DRY ${SUITES[@]+"${SUITES[@]}"} || exit $?
+
 echo "=== 3/3 analyze ==="
 "$PY" -m eval.analyze $DRY ${SUITES[@]+"${SUITES[@]}"} || exit $?
 

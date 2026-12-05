@@ -10,19 +10,34 @@ import re
 import string
 import unicodedata
 
-_ANSWER_RE = re.compile(r"^\s*ANSWER\s*:\s*(.*?)\s*$", re.IGNORECASE)
+_ANSWER_RE = re.compile(r"\bANSWER\b\s*:", re.IGNORECASE)
 
 _STRIP_CHARS = string.whitespace + string.punctuation
 _MD_BOLD_RE = re.compile(r"\*\*|\*")
 
 
+def _clean_answer_value(v: str) -> str:
+    """Strip whitespace and surrounding markdown emphasis/backticks."""
+    prev = None
+    while v != prev:
+        prev = v
+        v = v.strip().strip("*_`#").strip()
+    return v
+
+
 def parse_answer(response_text: str) -> str | None:
-    """Return the raw answer string from the last ANSWER: line, or None."""
+    """Return the answer string after the last 'ANSWER:' marker, or None.
+
+    Tolerates markdown wrapping: `**ANSWER: x**`, `**ANSWER:** x`,
+    `ANSWER: **B**`, `> ANSWER: x`, `# ANSWER: x`, `` `ANSWER: x` ``,
+    any case. Last occurrence wins.
+    """
     found = None
     for line in response_text.splitlines():
-        m = _ANSWER_RE.match(line)
-        if m:
-            found = m.group(1)
+        # search (not match) so leading wrappers like **, >, #, ` are skipped
+        matches = list(_ANSWER_RE.finditer(line))
+        if matches:
+            found = _clean_answer_value(line[matches[-1].end():])
     return found
 
 

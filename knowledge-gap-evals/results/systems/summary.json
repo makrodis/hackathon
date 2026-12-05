@@ -77,54 +77,54 @@
           ],
           "n_tasks": 35,
           "n_records": 105,
-          "n_unparseable": 3,
+          "n_unparseable": 0,
           "n_truncated": 0,
           "n_correct": 54,
-          "n_stale": 27,
+          "n_stale": 30,
           "n_other_wrong": 21
         },
         "B": {
-          "accuracy": 0.9809523809523809,
+          "accuracy": 0.9904761904761905,
           "ci95": [
-            0.9523809523809523,
+            0.9714285714285714,
             1.0
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 104,
+          "n_stale": 0,
+          "n_other_wrong": 1
+        },
+        "C": {
+          "accuracy": 0.5238095238095238,
+          "ci95": [
+            0.38095238095238093,
+            0.6761904761904762
           ],
           "n_tasks": 35,
           "n_records": 105,
           "n_unparseable": 1,
           "n_truncated": 0,
-          "n_correct": 103,
-          "n_stale": 0,
-          "n_other_wrong": 1
-        },
-        "C": {
-          "accuracy": 0.5142857142857142,
-          "ci95": [
-            0.37142857142857144,
-            0.6666666666666666
-          ],
-          "n_tasks": 35,
-          "n_records": 105,
-          "n_unparseable": 3,
-          "n_truncated": 0,
-          "n_correct": 54,
-          "n_stale": 26,
+          "n_correct": 55,
+          "n_stale": 27,
           "n_other_wrong": 22
         }
       },
-      "repeat_agreement": 0.8285714285714286,
+      "repeat_agreement": 0.8476190476190476,
       "B_minus_A": {
-        "gap": 0.4666666666666667,
+        "gap": 0.4761904761904763,
         "ci95": [
           0.3142857142857143,
-          0.6190476190476191
+          0.6285714285714286
         ]
       },
       "C_minus_A": {
-        "gap": 0.0,
+        "gap": 0.009523809523809601,
         "ci95": [
-          -0.0761904761904762,
-          0.0761904761904762
+          -0.06666666666666665,
+          0.08571428571428574
         ]
       }
     },
@@ -261,54 +261,54 @@
         ],
         "n_tasks": 35,
         "n_records": 420,
-        "n_unparseable": 3,
+        "n_unparseable": 0,
         "n_truncated": 0,
         "n_correct": 279,
-        "n_stale": 90,
+        "n_stale": 93,
         "n_other_wrong": 48
       },
       "B": {
-        "accuracy": 0.9952380952380953,
+        "accuracy": 0.9976190476190476,
         "ci95": [
-          0.9880952380952381,
+          0.9928571428571429,
           1.0
+        ],
+        "n_tasks": 35,
+        "n_records": 420,
+        "n_unparseable": 0,
+        "n_truncated": 0,
+        "n_correct": 419,
+        "n_stale": 0,
+        "n_other_wrong": 1
+      },
+      "C": {
+        "accuracy": 0.6619047619047619,
+        "ci95": [
+          0.530952380952381,
+          0.7880952380952381
         ],
         "n_tasks": 35,
         "n_records": 420,
         "n_unparseable": 1,
         "n_truncated": 0,
-        "n_correct": 418,
-        "n_stale": 0,
-        "n_other_wrong": 1
-      },
-      "C": {
-        "accuracy": 0.6595238095238095,
-        "ci95": [
-          0.5285714285714286,
-          0.7857142857142857
-        ],
-        "n_tasks": 35,
-        "n_records": 420,
-        "n_unparseable": 3,
-        "n_truncated": 0,
-        "n_correct": 277,
-        "n_stale": 90,
+        "n_correct": 278,
+        "n_stale": 91,
         "n_other_wrong": 50
       }
     },
-    "repeat_agreement": 0.6952380952380952,
+    "repeat_agreement": 0.7142857142857143,
     "B_minus_A": {
-      "gap": 0.330952380952381,
+      "gap": 0.33333333333333337,
       "ci95": [
         0.20714285714285718,
-        0.4642857142857143
+        0.46904761904761905
       ]
     },
     "C_minus_A": {
-      "gap": -0.004761904761904745,
+      "gap": -0.0023809523809523725,
       "ci95": [
-        -0.030952380952380953,
-        0.01904761904761909
+        -0.02857142857142858,
+        0.023809523809523836
       ]
     }
   },
@@ -357,7 +357,7 @@
         "n_shared": 9
       },
       "recent_changes": {
-        "B_minus_A": 0.9444,
+        "B_minus_A": 1.0,
         "n_tasks": 6,
         "n_shared": 6
       },
@@ -438,7 +438,7 @@
         "n_shared": 9
       },
       "recent_changes": {
-        "B_minus_A": 0.8333,
+        "B_minus_A": 0.8472,
         "n_tasks": 6,
         "n_shared": 6
       },

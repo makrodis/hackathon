@@ -228,12 +228,13 @@ def suite_markdown(suite: str, summary: dict) -> list[str]:
                  f"{_fmt_ci(ca['gap'], ca['ci95'])} | "
                  f"{_fmt(row['repeat_agreement'])} |")
     p = summary["pooled"]
+    # repeat agreement is not meaningful when pooled across models
     L.append(f"| **pooled** | {_fmt_ci(p['conditions']['A']['accuracy'], p['conditions']['A']['ci95'])} "
              f"| {_fmt_ci(p['conditions']['B']['accuracy'], p['conditions']['B']['ci95'])} "
              f"| {_fmt_ci(p['conditions']['C']['accuracy'], p['conditions']['C']['ci95'])} "
              f"| {_fmt_ci(p['B_minus_A']['gap'], p['B_minus_A']['ci95'])} "
              f"| {_fmt_ci(p['C_minus_A']['gap'], p['C_minus_A']['ci95'])} "
-             f"| {_fmt(p['repeat_agreement'])} |")
+             f"| — |")
 
     # answer-outcome table
     L.append("\nAnswer outcomes (per model × condition):\n")
@@ -285,16 +286,18 @@ def suite_markdown(suite: str, summary: dict) -> list[str]:
     return L
 
 
+COLORS = {"A": "#888888", "B": "#2b7bbb", "C": "#d9a441"}
+COND_LABELS = {"A": "A closed-book", "B": "B reference", "C": "C control"}
+
+
 def write_chart_one(summary: dict, ax, title: str,
-                    n_tasks: int, n_repeats: int):
+                    n_tasks: int, n_repeats: int, legend: bool = False):
     models = list(summary["models"].keys())
     labels = models
-    conds = CONDS
-    colors = {"A": "#888888", "B": "#2b7bbb", "C": "#d9a441"}
     base = summary.get("baseline_random", 0)
     x = list(range(len(labels)))
     width = 0.25
-    for i, cond in enumerate(conds):
+    for i, cond in enumerate(CONDS):
         vals, yerr_lo, yerr_hi = [], [], []
         for lab in labels:
             c = summary["models"][lab]["conditions"].get(cond, {})
@@ -304,7 +307,7 @@ def write_chart_one(summary: dict, ax, title: str,
             yerr_lo.append(acc - ci[0] if ci[0] is not None else 0)
             yerr_hi.append(ci[1] - acc if ci[1] is not None else 0)
         ax.bar([xi + (i - 1) * width for xi in x], vals, width,
-               label=cond, color=colors[cond],
+               label=COND_LABELS[cond], color=COLORS[cond],
                yerr=[yerr_lo, yerr_hi], capsize=3,
                error_kw={"linewidth": 1})
     ax.axhline(base, color="#444444", linestyle="--", linewidth=1,
@@ -314,7 +317,8 @@ def write_chart_one(summary: dict, ax, title: str,
     ax.set_ylabel("accuracy")
     ax.set_ylim(0, 1.0)
     ax.set_title(title, fontsize=11)
-    ax.legend(title="condition", fontsize=8)
+    if legend:
+        ax.legend(fontsize=8)
 
 
 def main(argv=None) -> int:
@@ -384,7 +388,8 @@ def main(argv=None) -> int:
         if args.dry_run:
             t = "DRY RUN — MOCK DATA\n" + t
         write_chart_one(summary, ax,
-                        f"{name} — {sub}", len(tasks), summary["n_repeats"])
+                        f"{name} — {sub}", len(tasks), summary["n_repeats"],
+                        legend=True)
         fig.suptitle("\n".join(textwrap.wrap(t, 90)), fontsize=10)
         fig.tight_layout()
         fig.savefig(suite_out / "main_chart.png", dpi=150)
@@ -405,24 +410,68 @@ def main(argv=None) -> int:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+
     n = len(combined)
-    fig, axes = plt.subplots(1, n, figsize=(max(8, 5.5 * n), 5.5),
-                             sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, n, figsize=(16, 5.5), squeeze=False)
     for ax, (name, summary) in zip(axes[0], combined.items()):
         write_chart_one(summary, ax,
                         f"suite: {name}\n{headline[name]['n_tasks']} tasks, "
                         f"{headline[name]['n_repeats']} repeats",
                         headline[name]["n_tasks"],
                         headline[name]["n_repeats"])
+    handles = [Patch(color=COLORS[c], label=COND_LABELS[c]) for c in CONDS]
+    handles.append(Line2D([0], [0], color="#444444", linestyle="--",
+                          label="random baseline"))
+    fig.legend(handles=handles, loc="upper center", ncol=4, fontsize=10,
+               frameon=False, bbox_to_anchor=(0.5, 0.97))
     sup = CHART_TITLE
     if args.dry_run:
         sup = "DRY RUN — MOCK DATA — " + sup
-    fig.suptitle(sup, fontsize=13)
-    fig.tight_layout()
+    fig.suptitle(sup, fontsize=13, y=1.0)
+    fig.tight_layout(rect=(0, 0, 1, 0.88))
     fig.savefig(out_base / "main_chart.png", dpi=100)
     plt.close(fig)
+
+    # headline chart: pooled across models, one group per suite
+    fig, ax = plt.subplots(figsize=(8, 5))
+    suite_names = list(combined.keys())
+    x = list(range(len(suite_names)))
+    width = 0.25
+    for i, cond in enumerate(CONDS):
+        vals, yerr = [], []
+        for name in suite_names:
+            p = combined[name]["pooled"]["conditions"][cond]
+            acc = p.get("accuracy") or 0
+            ci = p.get("ci95") or [acc, acc]
+            vals.append(acc)
+            yerr.append((acc - ci[0]) if ci[0] is not None else 0)
+        ax.bar([xi + (i - 1) * width for xi in x], vals, width,
+               label=COND_LABELS[cond], color=COLORS[cond],
+               yerr=yerr, capsize=3, error_kw={"linewidth": 1})
+    bases = [combined[name].get("baseline_random", 0) for name in suite_names]
+    for xi, b in zip(x, bases):
+        ax.hlines(b, xi - 1.5 * width, xi + 1.5 * width,
+                  color="#444444", linestyle="--", linewidth=1)
+    ax.plot([], [], color="#444444", linestyle="--", label="random baseline")
+    ax.set_xticks(x)
+    ax.set_xticklabels(suite_names)
+    ax.set_ylabel("accuracy")
+    ax.set_ylim(0, 1.0)
+    ht = ("Pooled across 4 models: knowledge provided closes the gap; "
+          "an unrelated passage does not")
+    if args.dry_run:
+        ht = "DRY RUN — MOCK DATA\n" + ht
+    ax.set_title("\n".join(textwrap.wrap(ht, 70)), fontsize=11)
+    ax.legend(fontsize=9, frameon=False, loc="upper center",
+              bbox_to_anchor=(0.5, -0.08), ncol=4)
+    fig.tight_layout()
+    fig.savefig(out_base / "headline_chart.png", dpi=200)
+    plt.close(fig)
     print(f"combined -> {out_base}/summary.md, {out_base}/summary.json, "
-          f"{out_base}/headline.json, {out_base}/main_chart.png")
+          f"{out_base}/headline.json, {out_base}/main_chart.png, "
+          f"{out_base}/headline_chart.png")
     return 0
 
 
