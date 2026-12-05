@@ -1,6 +1,6 @@
 # Status
 
-_Last updated: 15:58 ET_
+_Last updated: 16:03 ET_
 
 ## Done
 - 3 suites x 35 verified tasks (coding/VersionShift, systems/SLO-Knobs, open/RuleShift).
@@ -8,7 +8,9 @@ _Last updated: 15:58 ET_
 - Parser fix (bold-wrapped ANSWER lines) + rescore of all stored responses (5 correctness flips).
 - README with headline results, method, grader hand-check, error analysis, limitations, judging criteria.
 - `SUBMISSION.md`: copy-paste values for every form field + the write-up.
-- Draft demo video `demo/demo.mp4` (86 s); being polished.
+- Demo video `demo/demo.mp4` (106.7 s, 1080p, narrated slides + GitHub screenshots) committed.
+- Repo `makrodis/hackathon` is public (D12); root README points to `knowledge-gap-evals/`.
+- Final check passed (16:02): fresh clone of the public repo -> `./run_all.sh --dry-run` exit 0, 37 unit tests OK, re-running rescore + analyze on the committed raw responses reproduces `results/headline.json` byte-for-byte, and the README numbers match it.
 
 ## Current numbers (actual run, `results/headline.json`)
 | suite | A | B | C | B−A [95% CI] |
@@ -18,8 +20,7 @@ _Last updated: 15:58 ET_
 | open | 46.2% | 96.9% | 47.4% | +50.7 [38.6, 63.6] |
 
 ## Running
-- Video polish (slides + browser screenshots of README).
-- Final fresh-clone dry-run check before 17:45.
+- Nothing. Ready to submit.
 
 ## Decisions log (since last update)
 - 15:31 Retried 429/timeout records with `--retry-errors` at low concurrency (Inkling rate limits); errors are excluded, never scored.

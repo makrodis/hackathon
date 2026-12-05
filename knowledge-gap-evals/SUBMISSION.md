@@ -5,8 +5,8 @@
 | Project name | Knowledge-Gap Evals |
 | One-line summary | 105 code-graded work tasks across coding, cloud systems and 2026-27 professional rules: four open-weight models score 63.5% closed-book, 98.4% when given the rule and 62.5% with an unrelated passage, so they fail for lack of knowledge, not reasoning. |
 | Tracks | Coding, Systems, Open |
-| GitHub repository | https://github.com/makrodis/hackathon (eval in `knowledge-gap-evals/`; README there reruns everything with `./run_all.sh`) |
-| Demo video | (upload `knowledge-gap-evals/demo/demo.mp4` to YouTube unlisted or Drive, paste link) |
+| GitHub repository | https://github.com/makrodis/hackathon (public; the eval is in `knowledge-gap-evals/`, and its README reruns everything with `./run_all.sh`) |
+| Demo video | upload `knowledge-gap-evals/demo/demo.mp4` (106.7 s, 1080p) to YouTube unlisted or Drive and paste the link |
 | Project site | optional: Lovable dashboard link if published |
 | Models evaluated | moonshotai/Kimi-K3.1-Pro, zai-org/GLM-5.4, deepseek-ai/DeepSeek-V4.1-Flash-1017, thinkingmachines/inkling-2-small |
 | Number of tasks | 105 |
