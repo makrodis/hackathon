@@ -1,0 +1,13 @@
+{
+  "temperature": 0.7,
+  "top_p": 1.0,
+  "max_tokens": 8192,
+  "timeout_s": 300,
+  "repeats": 3,
+  "concurrency": 16,
+  "budget_usd": 60,
+  "chart_title": "Knowledge-gap eval: accuracy by condition (A=closed, B=reference, C=control)",
+  "n_bootstrap": 2000,
+  "bootstrap_seed": 12345,
+  "reasoning_effort": "low"
+}

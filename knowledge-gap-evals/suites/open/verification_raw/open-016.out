@@ -1,0 +1,9 @@
+**Derivation**
+- The source page (IRS IR-2025-128, Dec. 29, 2025) gives the 2026 business standard mileage rate as 72.5 cents per mile.
+- Standard mileage amount: 14,000 × $0.725 = $10,150.
+- Parking and tolls: $300.
+- Total: $10,150 + $300 = **$10,450**.
+
+The source page doesn't mention parking or tolls. Adding them to the mileage amount is the question's own premise, and it matches IRS Publication 463, which I know from memory and didn't check here. Business parking fees and tolls are deductible on top of the standard mileage rate.
+
+{"id": "open-016", "verifier_answer": 10450, "figures_used": "2026 business standard mileage rate = 72.5 cents/mile (IRS news release IR-2025-128, headline and first paragraph); 14,000 x 0.725 = 10,150; plus $300 parking/tolls from the question = 10,450", "ambiguity": "The source page does not mention parking and tolls. The question stipulates adding them, and Pub. 463 allows them on top of the standard mileage rate. Otherwise none."}

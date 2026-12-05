@@ -1,0 +1,13 @@
+**Derivation** (Schedule 1-A, Part V, 2026 form):
+- Line 37 is the amount from line 3, which is MAGI: $170,000.
+- Line 38 is $150,000 for married filing jointly.
+- Line 39 is line 37 minus line 38: $20,000.
+- Line 40 is 6% of line 39: $1,200.
+- Line 41 is $6,000 minus line 40: $4,800.
+- Line 42a is $4,800. The first spouse has a valid SSN and was born before January 2, 1962. Being 68 in 2026 means a birth year of about 1957 or 1958.
+- Line 42b is $4,800. The second spouse meets the same conditions, and the couple files jointly.
+- Line 43 is line 42a plus line 42b: $9,600.
+
+I did not open the line 3 definition. I took it to be MAGI from the question's wording ("as defined for Schedule 1-A").
+
+{"id": "open-014", "verifier_answer": 9600, "figures_used": "Part V of Schedule 1-A (2026): line 38 threshold $150,000 for MFJ; line 39 = MAGI minus threshold; line 40 = 6%; line 41 = $6,000 minus line 40; lines 42a and 42b each take line 41 if the spouse has a valid SSN and was born before Jan 2, 1962; line 43 = 42a + 42b", "ambiguity": "none (line 3 assumed to be MAGI as the question states; both spouses aged 68 in 2026 were born before Jan 2, 1962)"}

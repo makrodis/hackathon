@@ -1,0 +1,18 @@
+The PDF's text couldn't be extracted here, because the fetch returned compressed data and `pdftotext` and `pdftoppm` weren't available. I took the CY 2027 figures from a web search of the same CMS document (CR 14683 / transmittal R14055GI) and the Federal Register notice instead, so they didn't come from reading the PDF directly.
+
+**Figures:**
+- Inpatient hospital deductible: $1,776
+- Coinsurance for days 61–90: $444 per day
+- Coinsurance for lifetime reserve days (91 and later): $888 per day
+
+**Derivation:**
+- Days 1–60 cost only the deductible: $1,776.
+- Days 61–90 are 30 days × $444 = $13,320.
+- Days 91–95 are 5 lifetime reserve days × $888 = $4,440.
+- Total: 1,776 + 13,320 + 4,440 = **$19,536**.
+
+The February 3, 2027 admission falls in CY 2027, so the 2027 rates apply. The 95-day stay is a single benefit period and all 5 reserve days are elected.
+
+Sources: [CMS R14055GI](https://www.cms.gov/files/document/r14055gi.pdf), [Federal Register 2026-23603](https://public-inspection.federalregister.gov/2026-23603.pdf), [AHA summary](https://www.aha.org/news/headline/2026-11-18-cms-issues-details-medicare-premiums-deductibles-2027)
+
+{"id": "open-006", "verifier_answer": 19536, "figures_used": "CY2027 Part A: deductible $1,776; days 61-90 coinsurance $444/day; lifetime reserve days $888/day (from CMS CR14683/R14055GI and Federal Register notice via search summary, not read directly from the PDF); 1776 + 30*444 + 5*888 = 19536", "ambiguity": "none; the PDF text could not be extracted directly, so figures came from a search of the same CMS document and the Federal Register notice"}

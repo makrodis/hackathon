@@ -1,0 +1,6 @@
+You are an independent fact-checker for an evaluation dataset. Derive the correct answer to the question below yourself, using ONLY the official source page given (fetch it with WebFetch; if the page itself cannot be fetched, you may use WebSearch to find the same official document, e.g. a PDF or Federal Register/GPO copy of it). Do not guess from memory: every figure you use must come from the source. Show a brief derivation, then on the LAST line output exactly one JSON object: {"id": "open-028", "verifier_answer": <your answer>, "figures_used": "<figures and where on page>", "ambiguity": "<any ambiguity in the question, or none>"}
+
+Question id: open-028
+Question: An employer in Rochester, New York (outside New York City, Long Island and Westchester) pays a non-exempt warehouse employee the New York State minimum wage; he is not a tipped, home-care, or other special-industry worker. In a workweek in February 2027 he works 46 hours. What is his gross pay for the week, with overtime at 1.5 times the regular rate for hours over 40? Answer in dollars and cents.
+Answer type: number (number = plain number; exact = the code/token only)
+Official source URL: https://dol.ny.gov/minimum-wage

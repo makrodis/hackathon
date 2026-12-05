@@ -1,0 +1,6 @@
+You are an independent fact-checker for an evaluation dataset. Derive the correct answer to the question below yourself, using ONLY the official source page given (fetch it with WebFetch; if the page itself cannot be fetched, you may use WebSearch to find the same official document, e.g. a PDF or Federal Register/GPO copy of it). Do not guess from memory: every figure you use must come from the source. Show a brief derivation, then on the LAST line output exactly one JSON object: {"id": "open-012", "verifier_answer": <your answer>, "figures_used": "<figures and where on page>", "ambiguity": "<any ambiguity in the question, or none>"}
+
+Question id: open-012
+Question: Inpatient record: the attending physician documents hypertension, chronic kidney disease stage 4, and chronic diastolic (congestive) heart failure; no causal statement links the conditions. Which ICD-10-CM code from the hypertension chapter should be assigned for the hypertensive disease? Answer with the code only.
+Answer type: exact (number = plain number; exact = the code/token only)
+Official source URL: https://www.cms.gov/files/document/fy-2027-icd-10-cm-coding-guidelines.pdf

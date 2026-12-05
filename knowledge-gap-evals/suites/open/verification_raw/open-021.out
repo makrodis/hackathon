@@ -1,0 +1,13 @@
+Derivation, using the CY 2027 figures that web search reported for CR MM14683:
+
+- The Part B deductible for 2027 is $292.00. Coinsurance is 20%.
+- The beneficiary pays the full $292.00 deductible first.
+- The remaining approved amount is $1,000 − $292 = $708.
+- Coinsurance on that is 20% × $708 = $141.60.
+- The total owed is $292.00 + $141.60 = **$433.60**.
+
+I couldn't read the PDF itself. The fetch returned compressed binary, and I couldn't run a local PDF extractor here. I took the $292 and 20% figures from the web search summary, which attributed them to the CMS change request and a Federal Register notice. I didn't open either of those documents myself, so this is not a direct reading of the source page.
+
+Sources: [CMS MM14683 PDF](https://www.cms.gov/files/document/mm14683-medicare-deductible-coinsurance-premium-rates-cy-2027-update.pdf), [Federal Register public inspection 2026-23601](https://public-inspection.federalregister.gov/2026-23601.pdf), [MOAA: What You'll Pay for Medicare Part B in 2027](https://www.moaa.org/content/publications-and-media/news-articles/2026-news-articles/benefits/what-youll-pay-for-medicare-part-b-in-2027/)
+
+{"id": "open-021", "verifier_answer": 433.60, "figures_used": "2027 Part B deductible $292.00 and 20% coinsurance, from the CR MM14683 / Federal Register notice as reported in search results (the PDF text was not directly readable). Calculation: 292 + 0.20*(1000-292) = 433.60", "ambiguity": "none (the figures were not read directly from the PDF; they came from a search summary of it)"}

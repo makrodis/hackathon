@@ -1,0 +1,10 @@
+**Derivation**
+
+- The source page says taxpayers without an AFS may use the safe harbor to deduct amounts up to $2,500 "per invoice or item (as substantiated by invoice)". That figure applies to tax years beginning after Jan. 1, 2016.
+- Each laptop costs $2,400, which is at or under $2,500. The invoice itemizes the per-item cost, so each laptop qualifies. That gives 10 × $2,400 = $24,000.
+- The printer costs $2,700, which is over $2,500. It does not qualify and has to be capitalized under the normal rules.
+- Deductible under the safe harbor: $24,000.
+
+I read the page through a subagent, not directly. The subagent first reported that the page lacked the threshold, then corrected itself from the verbatim text. I did not check the page myself.
+
+{"id": "open-032", "verifier_answer": 24000, "figures_used": "IRS Tangible Property Final Regulations page, de minimis safe harbor section: no-AFS threshold is $2,500 per invoice or item (as substantiated by invoice). Laptops $2,400 each, so 10 × $2,400 = $24,000 qualify; printer $2,700 exceeds $2,500 and does not qualify.", "ambiguity": "Minor: the page says 'per invoice or item', so the per-item reading depends on the invoices itemizing per-item cost. The question states that they do, so the laptops qualify individually. Otherwise none."}

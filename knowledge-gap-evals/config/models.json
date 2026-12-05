@@ -1,0 +1,6 @@
+[
+  {"alias": "kimi-k3.1-pro",       "model_env": "MODAL_MODEL_KIMI",     "base_url_env": "MODAL_URL_KIMI",     "price_per_mtok_in": 2.00, "price_per_mtok_out": 10.00},
+  {"alias": "glm-5.4",             "model_env": "MODAL_MODEL_GLM",      "base_url_env": "MODAL_URL_GLM",      "price_per_mtok_in": 1.40, "price_per_mtok_out": 4.40},
+  {"alias": "deepseek-v4.1-flash", "model_env": "MODAL_MODEL_DEEPSEEK", "base_url_env": "MODAL_URL_DEEPSEEK", "price_per_mtok_in": 0.25, "price_per_mtok_out": 1.00},
+  {"alias": "inkling-2-small",     "model_env": "MODAL_MODEL_INKLING",  "base_url_env": "MODAL_URL_INKLING",  "price_per_mtok_in": 0.30, "price_per_mtok_out": 1.00}
+]

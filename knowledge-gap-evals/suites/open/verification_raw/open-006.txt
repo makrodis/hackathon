@@ -1,0 +1,6 @@
+You are an independent fact-checker for an evaluation dataset. Derive the correct answer to the question below yourself, using ONLY the official source page given (fetch it with WebFetch; if the page itself cannot be fetched, you may use WebSearch to find the same official document, e.g. a PDF or Federal Register/GPO copy of it). Do not guess from memory: every figure you use must come from the source. Show a brief derivation, then on the LAST line output exactly one JSON object: {"id": "open-006", "verifier_answer": <your answer>, "figures_used": "<figures and where on page>", "ambiguity": "<any ambiguity in the question, or none>"}
+
+Question id: open-006
+Question: A Medicare beneficiary with Original Medicare (no Medigap or other secondary coverage) is admitted as a hospital inpatient on February 3, 2027 and stays 95 consecutive days in a single benefit period; she had no inpatient or SNF care in the prior 60 days. She has all 60 lifetime reserve days available and elects to use them for days 91 through 95. What is her total Part A cost-sharing (deductible plus all daily coinsurance) for this stay? Answer as a whole-dollar amount.
+Answer type: number (number = plain number; exact = the code/token only)
+Official source URL: https://www.cms.gov/files/document/mm14683-medicare-deductible-coinsurance-premium-rates-cy-2027-update.pdf

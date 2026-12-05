@@ -1,0 +1,12 @@
+**Derivation**
+
+- Only the FLSA-required premium counts. For time-and-a-half, that is the "half" portion, which is $30 × 0.5 = $15 per overtime hour.
+- The 200 hours over 40 in a workweek are FLSA overtime. 200 × $15 = **$3,000**.
+- The 100 hours over 8 in a workday, in weeks of 40 hours or fewer, are required only by California law. The FLSA does not require them, so they are excluded.
+- The cap is $12,500 for a single filer, and $3,000 is under it.
+- The phase-out starts at MAGI over $150,000 for a single filer. His MAGI is $80,000, so there is no reduction.
+- The deduction is therefore $3,000.
+
+**Source caveat:** I couldn't read the text of the official PDF, Publication 6133. The fetch returned only compressed PDF data, and local extraction was blocked. The figures above come from other IRS pages found by search: the overtime Q&A and the "What to know about the No Tax on Overtime deduction" page, both on irs.gov. They give the $12,500 cap, the $150,000 single-filer threshold, the half-time premium rule, and the exclusion of overtime the FLSA doesn't require. I did not see the daily-overtime exclusion spelled out for California specifically. It follows from the general rule that overtime not required by the FLSA is ineligible.
+
+{"id": "open-018", "verifier_answer": 3000, "figures_used": "Deduction covers only the FLSA-required 'half' premium of time-and-a-half; overtime not required by the FLSA (California daily overtime) is excluded; cap $12,500 single; phase-out starts at MAGI over $150,000 single; computed 200 hrs x $15 = $3,000. Taken from IRS pages found by search (overtime Q&A and 'What to know about the No Tax on Overtime deduction'), not from p6133 itself, whose text could not be extracted.", "ambiguity": "Minor: p6133 text was not directly read. Otherwise none, assuming the $30 rate is the regular rate and the employer's W-2 box 12 code TT reports only the FLSA premium."}

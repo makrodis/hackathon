@@ -1,0 +1,11 @@
+I'm wrapping up. The source PDF wouldn't extract here, so I took the 2027 figure from a web search result that cites the Federal Register notice. I haven't read the notice page itself.
+
+**Derivation**
+- The notice (2026-21796, "Cost-of-Living Increase and Other Determinations for 2027") sets one quarter of coverage at $1,970 in 2027, according to the search result. Four credits need $7,880, which is 4 × $1,970. Credits are capped at 4 per year.
+- $7,700 ÷ $1,970 = 3.91, so she earns 3 full credits. A fourth would need $7,880.
+
+{"id": "open-019", "verifier_answer": 3, "figures_used": "2027 quarter of coverage amount $1,970 (Federal Register notice 2026-21796 and SSA 2027 fact sheet, via search summary; the PDF text itself could not be extracted); four credits need $7,880; max 4 credits per year", "ambiguity": "none; the figure came from a search summary of the notice, not the notice text"}
+
+Sources:
+- [Federal Register notice 2026-21796 (public inspection)](https://public-inspection.federalregister.gov/2026-21796.pdf)
+- [SSA 2027 COLA fact sheet](https://www.ssa.gov/cola/factsheets/2027.html)

@@ -1,0 +1,9 @@
+Derivation (from the IRS page, Topic 409):
+- She has no capital gains and a net short-term capital loss of $11,000, so her net capital loss is $11,000.
+- The page says the excess loss she can claim against income is "the lesser of $3,000 ($1,500 if married filing separately) or your total net loss shown on line 16 of Schedule D." She is single, so the limit is $3,000.
+- $3,000 is less than $11,000, so she deducts $3,000 in 2026.
+- The page says that if the net capital loss is more than this limit, "you can carry the loss forward to later years." The carryover is $11,000 − $3,000 = $8,000.
+
+The page doesn't explain how the carryover is split between short-term and long-term. It refers to the Capital Loss Carryover Worksheet in Publication 550 and the Schedule D instructions for that. The whole loss is short-term, so the split doesn't change the total.
+
+{"id": "open-035", "verifier_answer": 8000, "figures_used": "TC409 section 'Limit on the deduction and carryover of losses': deduction limit is the lesser of $3,000 ($1,500 if married filing separately) or the total net loss; the excess carries forward. $11,000 - $3,000 = $8,000.", "ambiguity": "none (the page does not describe the short-term/long-term split of the carryover, but the total is unaffected because the whole loss is short-term)"}

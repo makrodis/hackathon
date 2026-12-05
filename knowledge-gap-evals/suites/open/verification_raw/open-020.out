@@ -1,0 +1,20 @@
+Three of the six months count as trial work period (TWP) months. I couldn't read the Federal Register PDF itself, so the $1,270 figure comes from a web search summary, not from the source page.
+
+**Source problem.** The govinfo PDF came back as compressed binary, and I have no PDF text extractor here. The threshold is therefore not quoted from the official page. A search result gave it as $1,270 for 2027 (up from $1,210 in 2026), attributed to this notice (FR Doc. 2026-21796, "Cost-of-Living Increase and Other Determinations for 2027"). SSA's 2027 COLA fact sheet was listed as confirming it, but I didn't open that page.
+
+**Derivation.** A non-self-employed beneficiary's month counts as a TWP month if gross earnings exceed the threshold. I used "exceed" from memory, not from the source.
+
+| Month | Earnings | Over $1,270? |
+|---|---|---|
+| Jan | $1,250 | No |
+| Feb | $1,300 | Yes |
+| Mar | $1,260 | No |
+| Apr | $1,280 | Yes |
+| May | $1,240 | No |
+| Jun | $1,290 | Yes |
+
+Three months qualify. No month equals $1,270 exactly, so "over" versus "at least" makes no difference to the count.
+
+Sources: [SSA OACT TWP page](https://www.ssa.gov/OACT/COLA/twp.html), [SSA 2027 COLA fact sheet](https://www.ssa.gov/cola/factsheets/2027.html), [FR public inspection copy](https://public-inspection.federalregister.gov/2026-21796.pdf)
+
+{"id": "open-020", "verifier_answer": 3, "figures_used": "2027 TWP monthly earnings threshold $1,270 (non-self-employed), per web search summary of FR Doc. 2026-21796 and SSA 2027 COLA fact sheet; govinfo PDF itself was unreadable (binary), so not directly quoted from the page. Months over $1,270: Feb $1,300, Apr $1,280, Jun $1,290.", "ambiguity": "none (no month equals exactly $1,270; threshold not directly verified from the PDF text)"}

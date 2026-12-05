@@ -1,0 +1,12 @@
+Taxable income is $150,000 − $33,200 (2027 MFJ standard deduction) = $116,800.
+
+Tax by bracket (2027 MFJ rate schedule):
+- 10% on the first $25,600 is $2,560.
+- 12% on $25,600 to $104,050 ($78,450) is $9,414.
+- 22% on $104,050 to $116,800 ($12,750) is $2,805.
+
+Total: 2,560 + 9,414 + 2,805 = **$14,779**.
+
+I got the figures from the IRS release IR-2026-133 through a fetch subagent. I didn't open the page myself, and the Revenue Procedure it cites wasn't fetched.
+
+{"id": "open-002", "verifier_answer": 14779, "figures_used": "IRS IR-2026-133 (Nov 5, 2026) via subagent fetch: 2027 MFJ standard deduction $33,200; MFJ brackets 10% up to $25,600, 12% over $25,600, 22% over $104,050 (24% over $218,250, etc.)", "ambiguity": "none"}

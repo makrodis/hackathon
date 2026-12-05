@@ -1,0 +1,14 @@
+Derivation: The source page says to report payments totaling "$600 ($2,000 for payments made after December 31, 2025) or more during the calendar year." Because the payments were made in 2026, the $2,000 threshold applies.
+
+I read the page through a fetch subagent, not directly, and relied on its report of that sentence.
+
+Each contractor against the $2,000 threshold:
+- Contractor 1: $1,500 is below it, so no filing.
+- Contractor 2: $650 is below it, so no filing.
+- Contractor 3: $2,400 meets it, so a 1099-NEC is required.
+- Contractor 4: $1,999 is below it, so no filing.
+- Contractor 5: $5,000 meets it, so a 1099-NEC is required.
+
+That makes 2 contractors.
+
+{"id": "open-017", "verifier_answer": 2, "figures_used": "IRS FAQ page, answer to 'What's the difference between a Form W-2 and a Form 1099-MISC or Form 1099-NEC?': 'Report payments totaling $600 ($2,000 for payments made after December 31, 2025) or more during the calendar year'. The $2,000 threshold applies to 2026 payments. Contractors 3 ($2,400) and 5 ($5,000) meet it.", "ambiguity": "none (the $2,000 threshold is the 'or more' inclusive figure; $1,999 falls just below it)"}

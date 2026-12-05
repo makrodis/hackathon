@@ -1,0 +1,12 @@
+**Derivation**
+
+- The source page (dol.ny.gov/minimum-wage) has a table headed "Minimum Wage as of 01/01/2027". Its "Remainder of New York State" row lists $16.00 per hour for the general minimum wage.
+- The page says "On January 1, 2027, New York's minimum wage will stay the same." An off-ramp was triggered, so there is no inflation increase. The rate for February 2027 is therefore $16.00.
+- The page lists $19.00 as the 2027 home care aide rate. That rate doesn't apply to this warehouse employee.
+- Regular pay for the first 40 hours is 40 × $16.00 = $640.00.
+- The overtime rate is 1.5 × $16.00 = $24.00. Overtime pay for the 6 hours over 40 is 6 × $24.00 = $144.00.
+- Gross pay is $640.00 + $144.00 = **$784.00**.
+
+I read the page through a fetch subagent, not directly. The figures above are the ones it quoted from the page.
+
+{"id": "open-028", "verifier_answer": 784.00, "figures_used": "dol.ny.gov/minimum-wage: table 'Minimum Wage as of 01/01/2027', Remainder of New York State general rate $16.00/hr; text 'On January 1, 2027, New York's minimum wage will stay the same' (no inflation increase, off-ramp met). 40*16 + 6*24 = 640 + 144", "ambiguity": "none (the page notes a Governor's proposal to change the off-ramp, but the current law/page states $16.00 for 2027)"}

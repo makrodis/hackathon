@@ -1,0 +1,3 @@
+10 seconds × 1,500 records per second = 15,000 records.
+
+[{"id":"systems-026","verifier_answer":15000,"evidence":"The billing-settings page says: \"you can trap SIGTERM to give a instance 10 seconds grace time before it is stopped.\" The container contract page agrees: SIGTERM starts a 10-second period before SIGKILL. 10 s × 1,500 records/s = 15,000.","concerns":"The 10-second grace period is stated for the default settings. The first-generation execution environment shuts down immediately if SIGTERM isn't trapped, but here it is trapped. The question's assumptions (flush starts at SIGTERM and stops when the instance is stopped) match the page."}]
