@@ -10,7 +10,7 @@ _Last updated: 16:03 ET_
 - `SUBMISSION.md`: copy-paste values for every form field + the write-up.
 - Demo video `demo/demo.mp4` (106.7 s, 1080p, narrated slides + GitHub screenshots) committed.
 - Repo `makrodis/hackathon` is public (D12); root README points to `knowledge-gap-evals/`.
-- Demo frontend on Lovable (https://lovable.dev/projects/40718529-0635-4520-b20a-c964ffdf80ad) reads the real results (static adapter, `public/data` from `python -m eval.export_frontend --zip`). Its overview matches `results/headline.json`, and the Playground replays recorded responses with our grader's verdicts (D11, D15, D16).
+- Demo frontend published at https://knowledge-gap.lovable.app (editor: https://lovable.dev/projects/40718529-0635-4520-b20a-c964ffdf80ad). It reads `frontend_data/` live from this repo, which CI regenerates on every relevant push (D17, D18). It reads the real results (static adapter, `public/data` from `python -m eval.export_frontend --zip`). Its overview matches `results/headline.json`, and the Playground replays recorded responses with our grader's verdicts (D11, D15, D16).
 - Final check passed (16:02): fresh clone of the public repo -> `./run_all.sh --dry-run` exit 0, 37 unit tests OK, re-running rescore + analyze on the committed raw responses reproduces `results/headline.json` byte-for-byte, and the README numbers match it.
 
 ## Current numbers (actual run, `results/headline.json`)
@@ -33,4 +33,5 @@ _Last updated: 16:03 ET_
 - 16:20 Frontend Playground replays recorded runs instead of calling models live: no backend is needed for the demo, and verdicts are the graded ones. A live backend can plug in later via `VITE_EVAL_RUN_URL` (D16).
 
 ## Blockers
+- Connect GitHub sync for the frontend code: in the Lovable editor go to More -> Developer -> Git -> GitHub -> Connect (owner only; this creates a new repo, private by default). Optional; the data already syncs.
 - Demo upload to YouTube/Drive needs your account (BLOCKERS #5). Submission itself is yours.
