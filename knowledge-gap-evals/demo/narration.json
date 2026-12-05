@@ -1,5 +1,99 @@
 [
-  {"id": "intro", "text": "Do large language models fail because they cannot reason, or because they lack the knowledge? We test this with three conditions per task.", "visual": {"type": "title", "title": "Knowledge-Gap Evals", "subtitle": "closed-book vs. reference passage vs. control"}},
-  {"id": "method", "text": "Every task runs closed-book, with a reference passage, and with an unrelated control passage. The B minus A gap is the headline.", "visual": {"type": "text", "lines": ["Condition A: question only", "Condition B: question + reference passage", "Condition C: question + unrelated passage", "", "Headline metric: B - A accuracy gap", "C - A controls for extra context"]}},
-  {"id": "results", "text": "Here are the first results.", "visual": {"type": "table", "md_path": "results/dryrun/summary.md", "max_rows": 8}}
+ {
+  "id": "title",
+  "text": "Models have enough intelligence, but not enough knowledge. Knowledge-Gap Evals measures exactly that, across coding, cloud systems, and professional rules.",
+  "visual": {
+   "type": "title",
+   "title": "Knowledge-Gap Evals",
+   "subtitle": "Models can reason. They just don't know.  |  Coding  \u00b7  Systems  \u00b7  Open"
+  }
+ },
+ {
+  "id": "method",
+  "text": "We wrote 105 short work tasks, each grounded in an official source. Every task runs three ways: closed-book; with a short passage that states the rule but not the answer; and with an unrelated passage of the same length.",
+  "visual": {
+   "type": "text",
+   "lines": [
+    "105 new tasks, 35 per suite, each tied to an official source",
+    "",
+    "A  closed-book          task only",
+    "B  knowledge provided   task + ~100-word passage with the RULE, not the answer",
+    "C  control              task + unrelated passage, same length, same label",
+    "",
+    "Grading: code only. Strict 'ANSWER:' line, exact match against the source."
+   ]
+  },
+  "heading": "Three conditions"
+ },
+ {
+  "id": "example",
+  "text": "Here's one. A Cloud Run service with four vCPUs and five instances. Three of four models answer four hundred, using the old default of eighty per instance. The default is now eighty per vCPU, so the answer is sixteen hundred. Given the rule, all four get it right.",
+  "visual": {
+   "type": "text",
+   "lines": [
+    "systems-006  Cloud Run, --cpu=4, --max-instances=5, default concurrency.",
+    "Max simultaneous requests?",
+    "",
+    "A  closed-book:  400   (DeepSeek, GLM, Inkling: old default, 80 per instance)",
+    "                 5000  (Kimi)",
+    "B  with rule:    1600  (all four models: 80 per vCPU x 4 vCPU x 5)",
+    "",
+    "Gold: 1600   Stale answer: 400   Source: cloud.google.com/run docs"
+   ]
+  },
+  "heading": "Example task"
+ },
+ {
+  "id": "headline",
+  "text": "Across four open-weight models on Modal, closed-book accuracy is sixty-three percent. With the rule it is ninety-eight. With an unrelated passage it stays at sixty-two. Extra context alone does nothing. Knowledge is what's missing.",
+  "visual": {
+   "type": "image",
+   "path": "results/headline_chart.png"
+  },
+  "heading": "Headline result"
+ },
+ {
+  "id": "categories",
+  "text": "The gap is biggest for knowledge that changed recently: new cloud limits, new medical codes, this year's tax and payroll figures. On rules that did not change, the gap nearly vanishes.",
+  "visual": {
+   "type": "bars",
+   "md_path": "demo/gap_table.md",
+   "max_rows": 8
+  },
+  "heading": "Where the gap is"
+ },
+ {
+  "id": "stale",
+  "text": "And the errors are telling. In coding and systems, about two thirds of wrong answers are exactly last version's answer. The model's reasoning was right; its facts were out of date.",
+  "visual": {
+   "type": "text",
+   "lines": [
+    "Closed-book wrong answers that exactly match the PREVIOUS rule:",
+    "",
+    "  Coding  (VersionShift)   56 / 93    60%",
+    "  Systems (SLO-Knobs)      93 / 141   66%",
+    "  Open    (RuleShift)      59 / 226   26%  (rest: plausible invented figures)",
+    "",
+    "Changed-rule tasks, closed-book:  31-33%      Unchanged rules:  84-85%"
+   ]
+  },
+  "heading": "Outdated, not unreasoned"
+ },
+ {
+  "id": "close",
+  "text": "Every task, answer, and response is in the repo, and one command reruns it all. What builders should add: release notes, provider limits pages, and annual rule updates, each tied to its date.",
+  "visual": {
+   "type": "text",
+   "lines": [
+    "$ ./run_all.sh            # validate -> run -> rescore -> analyze",
+    "$ ./run_all.sh --dry-run  # no keys needed",
+    "",
+    "3,780 calls  \u00b7  4 models  \u00b7  3 repeats  \u00b7  $4.51",
+    "",
+    "Add to training: release notes, cloud limits pages, annual rule updates,",
+    "each tied to its version or date."
+   ]
+  },
+  "heading": "Rerun it"
+ }
 ]

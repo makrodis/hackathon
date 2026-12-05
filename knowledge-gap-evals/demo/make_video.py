@@ -4,11 +4,13 @@
   python demo/make_video.py [--say] [--narration demo/narration.json]
                             [--out demo/demo.mp4]
 
-narration.json = [{"id","text","visual"}] where visual is one of:
+narration.json = [{"id","text","heading"?,"visual"}]; visual is one of:
   {"type":"title","title","subtitle"}
   {"type":"image","path"}
-  {"type":"text","lines":[...]}         monospace slide (terminal output etc.)
-  {"type":"table","md_path","max_rows"} first markdown table in the file
+  {"type":"screenshot","path","caption"}
+  {"type":"text","lines":[...]}     prose; mono for "$"-lines / column-aligned
+  {"type":"table","md_path","max_rows"}
+  {"type":"bars","md_path","max_rows"}  2-col md table -> horizontal bars
 
 Audio: ElevenLabs TTS when ELEVENLABS_API_KEY is set (model
 eleven_multilingual_v2, calm default voice) unless --say is given;
@@ -22,93 +24,159 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
-import tempfile
 import textwrap
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEMO_DIR = REPO_ROOT / "demo"
 BUILD_DIR = DEMO_DIR / "build"
-ACCENT = "#2b7bbb"
 MAX_SECONDS = 120
+
+ACCENT = "#2b7bbb"
+INK = "#1a1a1a"
+GRAY = "#8a8a8a"
+CHIP = {"A": "#8a8a8a", "B": "#2b7bbb", "C": "#d9a441"}
 
 sys.path.insert(0, str(REPO_ROOT))
 
 
 # ------------------------------------------------------------------- slides
 
-def render_slide(visual: dict, out_png: Path):
+def _blank_fig():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-
     fig = plt.figure(figsize=(19.2, 10.8), dpi=100)
     fig.patch.set_facecolor("white")
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
+    return fig, ax, plt
 
-    vt = visual.get("type")
-    if vt == "title":
-        ax.text(0.5, 0.58, visual.get("title", ""), ha="center", va="center",
-                fontsize=54, fontweight="bold", color="#1a1a1a",
-                wrap=True)
-        ax.text(0.5, 0.40, visual.get("subtitle", ""), ha="center",
-                va="center", fontsize=26, color=ACCENT, wrap=True)
-        ax.plot([0.3, 0.7], [0.30, 0.30], color=ACCENT, linewidth=4)
-    elif vt == "image":
-        img = plt.imread(str(REPO_ROOT / visual["path"]))
-        ax.imshow(img)
-        ax.set_aspect("auto")
-    elif vt == "text":
-        lines = []
-        for ln in visual.get("lines", []):
-            lines += textwrap.wrap(str(ln), 110) or [""]
-        max_lines = 30
-        lines = lines[:max_lines]
-        ax.add_patch(plt.Rectangle((0.05, 0.06), 0.90, 0.88,
-                                   facecolor="#f4f5f7", edgecolor="#d0d3d9",
-                                   linewidth=1))
-        y = 0.90
-        step = min(0.82 / max(len(lines), 1), 0.055)
-        for ln in lines:
-            color = ACCENT if ln.startswith(("===", "##", "| model")) \
-                else "#1a1a1a"
-            ax.text(0.08, y, ln, ha="left", va="top", fontsize=15,
-                    family="monospace", color=color)
-            y -= step
-    elif vt == "table":
-        rows = parse_md_table(REPO_ROOT / visual["md_path"],
-                              visual.get("max_rows", 10))
-        if not rows:
-            ax.text(0.5, 0.5, "(empty table)", ha="center", fontsize=24)
+
+def draw_header(ax, heading: str | None):
+    if not heading:
+        return
+    ax.text(0.05, 0.955, "Knowledge-Gap Evals", ha="left", va="center",
+            fontsize=20, fontweight="bold", color=INK)
+    ax.text(0.95, 0.955, heading, ha="right", va="center",
+            fontsize=20, color=ACCENT)
+    ax.plot([0.05, 0.95], [0.93, 0.93], color=ACCENT, linewidth=2.5)
+
+
+def draw_slide_number(ax, i: int, n: int):
+    ax.text(0.97, 0.018, f"{i} / {n}", ha="right", va="bottom",
+            fontsize=12, color=GRAY)
+
+
+def _is_mono(line: str) -> bool:
+    return line.lstrip().startswith("$") or "  " in line
+
+
+def _fit_fontsize(fig, ax, lines, box_w=0.74, box_h=0.72,
+                  fmin=26, fmax=44):
+    """Largest font (fmin..fmax) whose rendered block fits the box
+    (fractions of slide width/height)."""
+    renderer = fig.canvas.get_renderer()
+    t = ax.text(0, 0, "", fontsize=fmax)
+    probe_lines = [ln for ln in lines if ln.strip()] or [""]
+    for fs in range(fmax, fmin - 1, -1):
+        t.set_fontsize(fs)
+        maxw = 0.0
+        for ln in probe_lines:
+            t.set_text(ln)
+            t.set_fontfamily("monospace" if _is_mono(ln) else "DejaVu Sans")
+            bb = t.get_window_extent(renderer=renderer)
+            maxw = max(maxw, bb.width / 1920)
+        need_h = len(lines) * fs * 1.35 / 72 / 10.8
+        if maxw <= box_w and need_h <= box_h:
+            t.remove()
+            return fs
+    t.remove()
+    return fmin
+
+
+def render_text(ax, fig, plt, lines_in):
+    lines = []
+    for ln in lines_in:
+        if len(str(ln)) > 120:
+            lines += textwrap.wrap(str(ln), 118) or [""]
         else:
-            ncol = max(len(r) for r in rows)
-            n = len(rows)
-            row_h = 0.80 / max(n, 1)
-            for ri, row in enumerate(rows):
-                y = 0.90 - ri * row_h
-                if ri == 0:
-                    ax.add_patch(plt.Rectangle((0.04, y - row_h + 0.01), 0.92,
-                                               row_h, facecolor=ACCENT,
-                                               alpha=0.12, edgecolor="none"))
-                for ci in range(ncol):
-                    cell = row[ci] if ci < len(row) else ""
-                    ax.text(0.05 + ci * (0.90 / ncol), y,
-                            cell[:48], ha="left", va="top", fontsize=14,
-                            family="monospace", color="#1a1a1a",
-                            fontweight="bold" if ri == 0 else "normal")
-    else:
-        ax.text(0.5, 0.5, f"(unknown visual {vt!r})", ha="center", fontsize=24)
-    fig.savefig(out_png, dpi=100)
-    plt.close(fig)
+            lines.append(str(ln))
+    fs = _fit_fontsize(fig, ax, lines)
+    step = fs * 1.35 / 72 / 10.8           # fraction per line at 1.35 spacing
+    block_h = step * len(lines)
+    y = 0.06 + (0.88 - block_h) / 2 + block_h   # top of vertically centered block
+    x = 0.07
+    for ln in lines:
+        y -= step * 0.72  # baseline within the line's row
+        m = re.match(r"^([ABC])\s+(.*)", ln)
+        if m:
+            letter, rest = m.group(1), m.group(2)
+            chip_w = fs / 72 / 19.2 * 1.6
+            chip_h = step * 0.78
+            ax.add_patch(plt.Rectangle(
+                (x, y - chip_h * 0.18), chip_w, chip_h,
+                facecolor=CHIP[letter], edgecolor="none"))
+            ax.text(x + chip_w / 2, y + chip_h * 0.28, letter,
+                    ha="center", va="center", fontsize=fs * 0.62,
+                    fontweight="bold", color="white")
+            ax.text(x + chip_w + fs / 72 / 19.2 * 0.5, y, rest,
+                    ha="left", va="center", fontsize=fs,
+                    family="monospace", color=INK)
+        else:
+            ax.text(x, y, ln, ha="left", va="center", fontsize=fs,
+                    family="monospace" if _is_mono(ln) else "DejaVu Sans",
+                    color=INK)
+
+
+def render_title(ax, visual):
+    ax.text(0.5, 0.62, visual.get("title", ""), ha="center", va="center",
+            fontsize=96, fontweight="bold", color=INK)
+    ax.plot([0.28, 0.72], [0.50, 0.50], color=ACCENT, linewidth=5)
+    for i, ln in enumerate(textwrap.wrap(visual.get("subtitle", ""), 62)):
+        ax.text(0.5, 0.42 - i * 0.062, ln, ha="center", va="center",
+                fontsize=40, color=ACCENT)
+    ax.text(0.5, 0.05, "Frontier AI Evals Hackathon · Cornell · Dec 5 2026",
+            ha="center", va="center", fontsize=20, color=GRAY)
+
+
+def _fit_image_box(img_w, img_h, x0, y0, x1, y1):
+    """Return (x, y, w, h) fitting the image in the box, preserving aspect."""
+    box_w, box_h = x1 - x0, y1 - y0
+    scale = min(box_w / (img_w / 1920), box_h / (img_h / 1080))
+    w, h = img_w / 1920 * scale, img_h / 1080 * scale
+    return x0 + (box_w - w) / 2, y0 + (box_h - h) / 2, w, h
+
+
+def render_image(ax, visual, plt):
+    img = plt.imread(str(REPO_ROOT / visual["path"]))
+    h, w = img.shape[:2]
+    x, y, iw, ih = _fit_image_box(w, h, 0.06, 0.05, 0.94, 0.90)
+    ax.imshow(img, extent=(x, x + iw, y, y + ih), aspect="auto")
+
+
+def render_screenshot(ax, visual, plt):
+    img = plt.imread(str(REPO_ROOT / visual["path"]))
+    h, w = img.shape[:2]
+    x, y, iw, ih = _fit_image_box(w, h, 0.10, 0.12, 0.90, 0.82)
+    # subtle drop shadow + border
+    ax.add_patch(plt.Rectangle((x + 0.008, y - 0.010), iw, ih,
+                               facecolor="#000000", alpha=0.15,
+                               edgecolor="none", zorder=1))
+    ax.imshow(img, extent=(x, x + iw, y, y + ih), aspect="auto", zorder=2)
+    ax.add_patch(plt.Rectangle((x, y), iw, ih, facecolor="none",
+                               edgecolor="#c8ccd2", linewidth=1.5, zorder=3))
+    if visual.get("caption"):
+        ax.text(0.5, y - 0.05, visual["caption"], ha="center", va="top",
+                fontsize=22, color=GRAY, zorder=4)
 
 
 def parse_md_table(path: Path, max_rows: int) -> list[list[str]]:
-    """Extract the first markdown table; skip the --- separator row."""
     rows = []
     if not path.exists():
         return rows
@@ -126,6 +194,91 @@ def parse_md_table(path: Path, max_rows: int) -> list[list[str]]:
         elif in_table:
             break
     return rows
+
+
+def render_table(ax, visual, plt):
+    rows = parse_md_table(REPO_ROOT / visual["md_path"],
+                          visual.get("max_rows", 10))
+    if not rows:
+        ax.text(0.5, 0.5, "(empty table)", ha="center", fontsize=30)
+        return
+    ncol = max(len(r) for r in rows)
+    row_h = min(0.10, 0.78 / len(rows))
+    y = 0.88
+    for ri, row in enumerate(rows):
+        if ri == 0:
+            ax.add_patch(plt.Rectangle(
+                (0.05, y - row_h), 0.90, row_h, facecolor=ACCENT,
+                alpha=0.12, edgecolor="none"))
+        for ci in range(ncol):
+            cell = row[ci] if ci < len(row) else ""
+            ax.text(0.06 + ci * (0.88 / ncol), y - row_h * 0.62,
+                    cell[:60], ha="left", va="center",
+                    fontsize=min(30, int(0.62 * row_h * 1080 / 72 * 1.6)),
+                    family="DejaVu Sans", color=INK,
+                    fontweight="bold" if ri == 0 else "normal")
+        y -= row_h
+
+
+def render_bars(ax, visual, plt):
+    rows = parse_md_table(REPO_ROOT / visual["md_path"],
+                          visual.get("max_rows", 12))
+    if len(rows) < 2:
+        ax.text(0.5, 0.5, "(no data)", ha="center", fontsize=30)
+        return
+    rows = rows[1:]  # drop header
+    items = []
+    for r in rows:
+        label = r[0]
+        try:
+            val = float(re.sub(r"[^\d.\-]", "", r[1] if len(r) > 1 else ""))
+        except ValueError:
+            continue
+        items.append((label, val))
+    if not items:
+        ax.text(0.5, 0.5, "(no data)", ha="center", fontsize=30)
+        return
+    vmax = max(v for _, v in items) or 1.0
+    n = len(items)
+    bar_h = 0.72 / n * 0.6
+    y = 0.86
+    label_x, bar_x, bar_maxw = 0.05, 0.42, 0.50
+    for label, val in items:
+        color = GRAY if "control" in label.lower() else ACCENT
+        w = bar_maxw * val / vmax
+        ax.add_patch(plt.Rectangle((bar_x, y - bar_h), w, bar_h,
+                                   facecolor=color, edgecolor="none"))
+        ax.text(label_x, y - bar_h / 2, label[:42], ha="left", va="center",
+                fontsize=22, color=INK)
+        ax.text(bar_x + w + 0.008, y - bar_h / 2, f"+{val:g}",
+                ha="left", va="center", fontsize=22, color=INK,
+                fontweight="bold")
+        y -= 0.72 / n
+
+
+def render_slide(visual: dict, out_png: Path, heading: str | None,
+                 slide_i: int, slide_n: int):
+    fig, ax, plt = _blank_fig()
+    vt = visual.get("type")
+    draw_header(ax, heading)
+    if vt != "title":
+        draw_slide_number(ax, slide_i, slide_n)
+    if vt == "title":
+        render_title(ax, visual)
+    elif vt == "image":
+        render_image(ax, visual, plt)
+    elif vt == "screenshot":
+        render_screenshot(ax, visual, plt)
+    elif vt == "text":
+        render_text(ax, fig, plt, visual.get("lines", []))
+    elif vt == "table":
+        render_table(ax, visual, plt)
+    elif vt == "bars":
+        render_bars(ax, visual, plt)
+    else:
+        ax.text(0.5, 0.5, f"(unknown visual {vt!r})", ha="center", fontsize=30)
+    fig.savefig(out_png, dpi=100)
+    plt.close(fig)
 
 
 # -------------------------------------------------------------------- audio
@@ -185,7 +338,8 @@ def main(argv=None) -> int:
     for i, seg in enumerate(segments):
         png = BUILD_DIR / f"seg_{i:02d}.png"
         audio = BUILD_DIR / f"seg_{i:02d}.audio"
-        render_slide(seg["visual"], png)
+        render_slide(seg["visual"], png, seg.get("heading"),
+                     i + 1, len(segments))
         if not args.say and tts_elevenlabs(seg["text"], audio):
             pass
         else:
