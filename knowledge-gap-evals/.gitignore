@@ -7,3 +7,7 @@ results/dryrun/
 
 # demo build artifacts
 demo/build/
+
+# regenerable frontend export (python -m eval.export_frontend --zip)
+frontend_data/
+frontend_data.zip
