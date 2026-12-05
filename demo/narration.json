@@ -1,0 +1,5 @@
+[
+  {"id": "intro", "text": "Do large language models fail because they cannot reason, or because they lack the knowledge? We test this with three conditions per task.", "visual": {"type": "title", "title": "Knowledge-Gap Evals", "subtitle": "closed-book vs. reference passage vs. control"}},
+  {"id": "method", "text": "Every task runs closed-book, with a reference passage, and with an unrelated control passage. The B minus A gap is the headline.", "visual": {"type": "text", "lines": ["Condition A: question only", "Condition B: question + reference passage", "Condition C: question + unrelated passage", "", "Headline metric: B - A accuracy gap", "C - A controls for extra context"]}},
+  {"id": "results", "text": "Here are the first results.", "visual": {"type": "table", "md_path": "results/dryrun/summary.md", "max_rows": 8}}
+]

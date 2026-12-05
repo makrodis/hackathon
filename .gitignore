@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 results/dryrun/
 .DS_Store
+
+# demo build artifacts
+demo/*.mp4
+demo/build/
