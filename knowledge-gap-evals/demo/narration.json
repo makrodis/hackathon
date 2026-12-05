@@ -26,6 +26,16 @@
   "heading": "Three conditions"
  },
  {
+  "id": "sources",
+  "heading": "Ground truth",
+  "text": "Every answer cites an official source, like this IRS release, and was re-derived by an independent verifier that never saw our answer.",
+  "visual": {
+   "type": "screenshot",
+   "path": "demo/shots/sources.png",
+   "caption": "suites/open/SOURCES.md on GitHub: source, fact used, gold answer and stale answer per task"
+  }
+ },
+ {
   "id": "example",
   "text": "Here's one. A Cloud Run service with four vCPUs and five instances. Three of four models answer four hundred, using the old default of eighty per instance. The default is now eighty per vCPU, so the answer is sixteen hundred. Given the rule, all four get it right.",
   "visual": {
@@ -42,6 +52,16 @@
    ]
   },
   "heading": "Example task"
+ },
+ {
+  "id": "failures",
+  "heading": "Every response is saved",
+  "text": "Every model response is committed, so anyone can audit the failures, task by task.",
+  "visual": {
+   "type": "screenshot",
+   "path": "demo/shots/failure_examples.png",
+   "caption": "results/systems/failure_examples.md: closed-book wrong, rule-given right"
+  }
  },
  {
   "id": "headline",
@@ -78,6 +98,16 @@
    ]
   },
   "heading": "Outdated, not unreasoned"
+ },
+ {
+  "id": "repo",
+  "heading": "Public repo",
+  "text": "The repo is public, with the README, the chart, and the tables, all generated from the actual run.",
+  "visual": {
+   "type": "screenshot",
+   "path": "demo/shots/readme_top.png",
+   "caption": "github.com/makrodis/hackathon  \u00b7  knowledge-gap-evals/"
+  }
  },
  {
   "id": "close",
