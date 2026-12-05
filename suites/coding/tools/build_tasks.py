@@ -510,8 +510,8 @@ print(a)
     gold="C", stale_answer="A",
     reference_passage=(
         "NumPy 2.0 aligned the copy keyword of np.array and np.asarray with the Python array API "
-        "standard. copy=True always copies. copy=None, the new default for np.array's 'copy only if "
-        "needed' behaviour, copies when required and otherwise returns a view. copy=False now means a "
+        "standard. copy=True always copies. copy=None copies only when required and otherwise reuses "
+        "the input, which is what copy=False used to mean. copy=False now means a "
         "copy must never be made: if producing the requested array would require copying the input "
         "data, NumPy raises an error instead of quietly copying, which is what NumPy 1.x did with "
         "copy=False. Building an ndarray from a Python list always requires allocating new memory. The "
@@ -1208,6 +1208,7 @@ def main():
     do_run = "--run" in sys.argv
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     tasks = []
+    n_choice = 0
     for i, t in enumerate(T, 1):
         tid = f"coding-{i:03d}"
         key = json.dumps([t["env"], t["contrast"], t["code"]])
@@ -1226,11 +1227,24 @@ def main():
             "question": q(t["scenario"], t["code"], t["ask"]),
             "answer_type": t["answer_type"],
         }
+        gold, stale = t["gold"], t.get("stale_answer")
         if t["answer_type"] == "choice":
-            row["choices"] = t["choices"]
-        row["gold"] = t["gold"]
-        if "stale_answer" in t:
-            row["stale_answer"] = t["stale_answer"]
+            # Rotate options so correct letters are balanced across the suite
+            # (authoring order put most golds at C). Rotation keeps option order.
+            n = len(t["choices"])
+            target = "ABCD"[n_choice % 4] if n >= 4 else "ABC"[n_choice % 3]
+            n_choice += 1
+            shift = (ord(target) - ord(gold)) % n
+            rot = [None] * n
+            for k, c in enumerate(t["choices"]):
+                rot[(k + shift) % n] = c
+            remap = lambda L: chr(ord("A") + (ord(L) - ord("A") + shift) % n)
+            row["choices"] = rot
+            gold = remap(gold)
+            stale = remap(stale) if stale else stale
+        row["gold"] = gold
+        if stale is not None:
+            row["stale_answer"] = stale
         row.update({
             "reference_passage": t["reference_passage"],
             "source_url": t["source_url"],
