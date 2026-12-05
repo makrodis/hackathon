@@ -30,8 +30,8 @@
   "heading": "Ground truth",
   "text": "Every answer cites an official source, like this IRS release, and was re-derived by an independent verifier that never saw our answer.",
   "visual": {
-   "type": "screenshot",
-   "path": "demo/shots/sources.png",
+   "type": "clip",
+   "path": "demo/clips/sources.mp4",
    "caption": "suites/open/SOURCES.md on GitHub: source, fact used, gold answer and stale answer per task"
   }
  },
@@ -58,8 +58,8 @@
   "heading": "Every response is saved",
   "text": "Every model response is committed, so anyone can audit the failures, task by task.",
   "visual": {
-   "type": "screenshot",
-   "path": "demo/shots/failure_examples.png",
+   "type": "clip",
+   "path": "demo/clips/failures.mp4",
    "caption": "results/systems/failure_examples.md: closed-book wrong, rule-given right"
   }
  },
@@ -104,8 +104,8 @@
   "heading": "Public repo",
   "text": "The repo is public, with the README, the chart, and the tables, all generated from the actual run.",
   "visual": {
-   "type": "screenshot",
-   "path": "demo/shots/readme_top.png",
+   "type": "clip",
+   "path": "demo/clips/repo.mp4",
    "caption": "github.com/makrodis/hackathon  \u00b7  knowledge-gap-evals/"
   }
  },

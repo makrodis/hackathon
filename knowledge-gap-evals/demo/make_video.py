@@ -8,6 +8,8 @@ narration.json = [{"id","text","heading"?,"visual"}]; visual is one of:
   {"type":"title","title","subtitle"}
   {"type":"image","path"}
   {"type":"screenshot","path","caption"}
+  {"type":"clip","path","caption"}   recorded browser mp4 over the slide
+                                     (record with demo/record_clips.py)
   {"type":"text","lines":[...]}     prose; mono for "$"-lines / column-aligned
   {"type":"table","md_path","max_rows"}
   {"type":"bars","md_path","max_rows"}  2-col md table -> horizontal bars
@@ -153,6 +155,22 @@ def _fit_image_box(img_w, img_h, x0, y0, x1, y1):
     return x0 + (box_w - w) / 2, y0 + (box_h - h) / 2, w, h
 
 
+def _video_size(path: Path) -> tuple[int, int]:
+    r = subprocess.run(
+        ["ffprobe", "-v", "quiet", "-select_streams", "v:0",
+         "-show_entries", "stream=width,height", "-of", "csv=p=0",
+         str(path)],
+        capture_output=True, text=True, check=True)
+    w, h = r.stdout.strip().split(",")
+    return int(w), int(h)
+
+
+def clip_box(clip_path: Path):
+    """(x, y, w, h) slide fractions for the clip, same box as screenshots."""
+    w, h = _video_size(clip_path)
+    return _fit_image_box(w, h, 0.10, 0.12, 0.90, 0.82)
+
+
 def render_image(ax, visual, plt):
     img = plt.imread(str(REPO_ROOT / visual["path"]))
     h, w = img.shape[:2]
@@ -169,6 +187,20 @@ def render_screenshot(ax, visual, plt):
                                facecolor="#000000", alpha=0.15,
                                edgecolor="none", zorder=1))
     ax.imshow(img, extent=(x, x + iw, y, y + ih), aspect="auto", zorder=2)
+    ax.add_patch(plt.Rectangle((x, y), iw, ih, facecolor="none",
+                               edgecolor="#c8ccd2", linewidth=1.5, zorder=3))
+    if visual.get("caption"):
+        ax.text(0.5, y - 0.05, visual["caption"], ha="center", va="top",
+                fontsize=22, color=GRAY, zorder=4)
+
+
+def render_clip(ax, visual, plt):
+    x, y, iw, ih = clip_box(REPO_ROOT / visual["path"])
+    # same drop shadow + border + caption as render_screenshot; the slide
+    # stays blank inside — the mp4 is overlaid there during encoding
+    ax.add_patch(plt.Rectangle((x + 0.008, y - 0.010), iw, ih,
+                               facecolor="#000000", alpha=0.15,
+                               edgecolor="none", zorder=1))
     ax.add_patch(plt.Rectangle((x, y), iw, ih, facecolor="none",
                                edgecolor="#c8ccd2", linewidth=1.5, zorder=3))
     if visual.get("caption"):
@@ -269,6 +301,8 @@ def render_slide(visual: dict, out_png: Path, heading: str | None,
         render_image(ax, visual, plt)
     elif vt == "screenshot":
         render_screenshot(ax, visual, plt)
+    elif vt == "clip":
+        render_clip(ax, visual, plt)
     elif vt == "text":
         render_text(ax, fig, plt, visual.get("lines", []))
     elif vt == "table":
@@ -333,7 +367,16 @@ def main(argv=None) -> int:
     load_dotenv()
 
     segments = json.loads(Path(args.narration).read_text())
+    for seg in segments:
+        v = seg["visual"]
+        if v.get("type") == "clip" and not (REPO_ROOT / v["path"]).exists():
+            print(f"ERROR: missing clip {v['path']} — record it first with "
+                  f"`python demo/record_clips.py`", file=sys.stderr)
+            return 2
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
+    # identical encode params for every segment so concat -c copy is clean
+    enc = ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
+           "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2"]
     seg_mp4s, total = [], 0.0
     for i, seg in enumerate(segments):
         png = BUILD_DIR / f"seg_{i:02d}.png"
@@ -347,13 +390,29 @@ def main(argv=None) -> int:
         dur = audio_duration(audio) + 0.4
         total += dur
         mp4 = BUILD_DIR / f"seg_{i:02d}.mp4"
-        subprocess.run(
-            ["ffmpeg", "-y", "-loop", "1", "-i", str(png), "-i", str(audio),
-             "-c:v", "libx264", "-tune", "stillimage", "-pix_fmt", "yuv420p",
-             "-c:a", "aac", "-b:a", "128k",
-             "-af", f"apad=whole_dur={dur}", "-t", f"{dur}",
-             "-movflags", "+faststart", str(mp4)],
-            check=True, capture_output=True)
+        if seg["visual"].get("type") == "clip":
+            clip = REPO_ROOT / seg["visual"]["path"]
+            cx, cy, cw, ch = clip_box(clip)
+            ox, oy = round(cx * 1920), round((1 - (cy + ch)) * 1080)
+            ow, oh = round(cw * 1920), round(ch * 1080)
+            fc = (f"[1:v]fps=30,scale={ow}:{oh},tpad=stop_mode=clone:"
+                  f"stop_duration={dur},trim=duration={dur},"
+                  f"setpts=PTS-STARTPTS[c];[0:v]fps=30[bg];"
+                  f"[bg][c]overlay={ox}:{oy},format=yuv420p[v]")
+            subprocess.run(
+                ["ffmpeg", "-y", "-loop", "1", "-i", str(png),
+                 "-i", str(clip), "-i", str(audio),
+                 "-filter_complex", fc, "-map", "[v]", "-map", "2:a",
+                 "-af", f"apad=whole_dur={dur}", "-t", f"{dur}"] + enc +
+                ["-movflags", "+faststart", str(mp4)],
+                check=True, capture_output=True)
+        else:
+            subprocess.run(
+                ["ffmpeg", "-y", "-loop", "1", "-i", str(png),
+                 "-i", str(audio),
+                 "-af", f"apad=whole_dur={dur}", "-t", f"{dur}"] + enc +
+                ["-movflags", "+faststart", str(mp4)],
+                check=True, capture_output=True)
         seg_mp4s.append(mp4)
         print(f"  [{seg.get('id', i)}] {dur:.1f}s")
 
