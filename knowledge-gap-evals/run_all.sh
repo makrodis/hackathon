@@ -33,18 +33,23 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-echo "=== 1/3 validate ==="
+echo "=== 1/4 validate ==="
 "$PY" -m eval.validate $DRY ${SUITES[@]+"${SUITES[@]}"} || \
   echo "note: validation reported errors — bad suites will be skipped at run time."
 
-echo "=== 2/3 run ==="
+echo "=== 2/4 run ==="
 "$PY" -m eval.run $DRY ${SUITES[@]+"${SUITES[@]}"} ${RUNARGS[@]+"${RUNARGS[@]}"} || exit $?
 
-echo "=== 2.5/3 rescore ==="
+echo "=== 2.5/4 rescore ==="
 "$PY" -m eval.rescore $DRY ${SUITES[@]+"${SUITES[@]}"} || exit $?
 
-echo "=== 3/3 analyze ==="
+echo "=== 3/4 analyze ==="
 "$PY" -m eval.analyze $DRY ${SUITES[@]+"${SUITES[@]}"} || exit $?
+
+if [ -z "$DRY" ]; then
+  echo "=== 4/4 export frontend_data ==="
+  "$PY" -m eval.export_frontend || exit $?
+fi
 
 if [ -n "$DRY" ]; then
   echo "Done (DRY RUN — MOCK DATA). See results/dryrun/summary.md"

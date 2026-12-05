@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+import subprocess
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -30,6 +31,10 @@ from pathlib import Path
 from . import suites as suites_mod
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+
+# Bump when any exported field is added, removed or renamed, and update the
+# Lovable frontend types (src/lib/eval/types.ts) to match.
+SCHEMA_VERSION = 1
 
 SETTINGS_KEYS = ("temperature", "top_p", "max_tokens", "repeats",
                  "reasoning_effort")
@@ -85,8 +90,26 @@ def _model_ids(aliases: set[str], results_dir: Path,
     return model_ids
 
 
+def _stamp(repo_dir: Path) -> tuple[str, str | None]:
+    """(generated_at, source_commit) from the last commit touching the inputs,
+    so re-exports are byte-identical until results/suites/config change.
+    Falls back to the current UTC time if git is unavailable."""
+    try:
+        r = subprocess.run(
+            ["git", "log", "-1", "--format=%cI%n%h", "--",
+             "results", "suites", "config"],
+            cwd=repo_dir, capture_output=True, text=True, timeout=10)
+        lines = r.stdout.splitlines()
+        if r.returncode == 0 and len(lines) >= 2 and lines[0].strip():
+            return lines[0].strip(), lines[1].strip() or None
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return (datetime.now(timezone.utc).isoformat(timespec="seconds"), None)
+
+
 def _build_meta(summary: dict, suite_names: list[str], results_dir: Path,
-                config_dir: Path) -> dict:
+                config_dir: Path, generated_at: str,
+                source_commit: str | None) -> dict:
     aliases = {a for s in suite_names for a in
                (summary.get(s) or {}).get("models", {})}
     cfg_path = config_dir / "models.json"
@@ -106,12 +129,15 @@ def _build_meta(summary: dict, suite_names: list[str], results_dir: Path,
         "models": [{"alias": a, "model": model_ids.get(a, a)}
                    for a in ordered],
         "settings": settings,
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": generated_at,
+        "source_commit": source_commit,
+        "schema_version": SCHEMA_VERSION,
     }
 
 
 def export(results_dir, suites_dir, config_dir, out_dir,
-           make_zip: bool = False) -> list[Path]:
+           make_zip: bool = False, generated_at: str | None = None,
+           source_commit: str | None = None) -> list[Path]:
     results_dir = Path(results_dir)
     suites_dir = Path(suites_dir)
     config_dir = Path(config_dir)
@@ -143,9 +169,17 @@ def export(results_dir, suites_dir, config_dir, out_dir,
         else:
             print(f"warning: {raw_src} missing")
 
+    if generated_at is None or source_commit is None:
+        git_at, git_sha = _stamp(Path(results_dir).parent)
+        if generated_at is None:
+            generated_at = git_at
+        if source_commit is None:
+            source_commit = git_sha
+
     meta_path = out_dir / "meta.json"
     meta_path.write_text(json.dumps(
-        _build_meta(summary, suite_names, results_dir, config_dir),
+        _build_meta(summary, suite_names, results_dir, config_dir,
+                    generated_at, source_commit),
         ensure_ascii=False, indent=2) + "\n")
     written.append(meta_path)
 

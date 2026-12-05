@@ -1,0 +1,57 @@
+name: Regenerate frontend_data
+
+# The published Lovable frontend reads this data straight from
+# raw.githubusercontent.com, so frontend_data/ must be regenerated and
+# committed whenever the eval inputs change.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "knowledge-gap-evals/results/**"
+      - "knowledge-gap-evals/suites/**"
+      - "knowledge-gap-evals/config/**"
+      - "knowledge-gap-evals/eval/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: frontend-data
+  cancel-in-progress: true
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: knowledge-gap-evals
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # needed for the git-log stamp in meta.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # eval.export_frontend is stdlib-only; no pip install needed.
+      - name: Export frontend data
+        run: python -m eval.export_frontend
+
+      - name: Contract + unit tests
+        run: python -m unittest tests.test_frontend_contract tests.test_export_frontend
+
+      - name: Commit regenerated data
+        working-directory: .
+        run: |
+          if [ -n "$(git status --porcelain knowledge-gap-evals/frontend_data)" ]; then
+            git add knowledge-gap-evals/frontend_data
+            git -c user.name="github-actions[bot]" \
+                -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                commit -m "Regenerate frontend_data from results"
+            git push || { git pull --rebase && git push; }
+          else
+            echo "frontend_data unchanged, nothing to commit"
+          fi

@@ -76,10 +76,12 @@ class TestExportFrontend(unittest.TestCase):
         self.addCleanup(self._tmp.cleanup)
         self.f = make_fixture(Path(self._tmp.name))
 
-    def run_export(self, make_zip=False):
-        return export_frontend.export(self.f["results"], self.f["suites"],
-                                      self.f["config"], self.f["out"],
-                                      make_zip=make_zip)
+    def run_export(self, make_zip=False, out=None):
+        return export_frontend.export(
+            self.f["results"], self.f["suites"], self.f["config"],
+            out or self.f["out"], make_zip=make_zip,
+            generated_at="2026-01-01T00:00:00+00:00",
+            source_commit="abc1234")
 
     def test_missing_control_passage_filled_inline_kept(self):
         self.run_export()
@@ -100,7 +102,10 @@ class TestExportFrontend(unittest.TestCase):
         self.assertEqual(set(meta["settings"]),
                          {"temperature", "top_p", "max_tokens",
                           "repeats", "reasoning_effort"})
-        self.assertIn("T", meta["generated_at"])
+        self.assertEqual(meta["generated_at"], "2026-01-01T00:00:00+00:00")
+        self.assertEqual(meta["source_commit"], "abc1234")
+        self.assertEqual(meta["schema_version"],
+                         export_frontend.SCHEMA_VERSION)
 
     def test_dry_run_suite_skipped(self):
         self.run_export()
@@ -116,6 +121,19 @@ class TestExportFrontend(unittest.TestCase):
                              (self.f["out"] / name).read_bytes())
         self.assertEqual((self.f["results"] / "s1" / "raw.jsonl").read_bytes(),
                          (self.f["out"] / "raw" / "s1.jsonl").read_bytes())
+
+    def test_deterministic_output(self):
+        out2 = self.f["out"].parent / "out2"
+        self.run_export()
+        self.run_export(out=out2)
+        files1 = sorted(p.relative_to(self.f["out"])
+                        for p in self.f["out"].rglob("*") if p.is_file())
+        files2 = sorted(p.relative_to(out2)
+                        for p in out2.rglob("*") if p.is_file())
+        self.assertEqual(files1, files2)
+        for rel in files1:
+            self.assertEqual((self.f["out"] / rel).read_bytes(),
+                             (out2 / rel).read_bytes(), f"{rel} differs")
 
 
 if __name__ == "__main__":
