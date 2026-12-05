@@ -651,7 +651,8 @@ task(
     source_url="https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html",
     source_title="AWS Lambda Developer Guide: How Lambda handles errors and retries with asynchronous invocation",
     source_excerpt_summary="First paragraph: by default Lambda attempts to run it two more times, one-minute then two-minute wait.",
-    notes="1 + 2 retries = 3.",
+    notes="1 + 2 retries = 3. DROPPED in quality pass: widely known default, likely near-ceiling closed-book, so it adds little signal.",
+    _drop=True,
 )
 
 task(
@@ -857,7 +858,7 @@ task(
         "A Kubernetes node (v1.34 cluster, all kube-controller-manager flags at defaults) loses "
         "network connectivity at t=0, so its kubelet stops renewing its heartbeat. Pods on it have no "
         "custom tolerations (only those Kubernetes adds automatically). Assuming the node's last "
-        "heartbeat was at t=0 and the controller reacts instantly, at roughly what time t (seconds) "
+        "heartbeat was at t=0 and the controller reacts instantly, at what time t (seconds) "
         "will those pods be evicted? Answer with an integer."),
     answer_type="number", gold=350, stale_answer=340,
     reference_passage=(
