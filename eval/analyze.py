@@ -255,7 +255,7 @@ def suite_markdown(suite: str, summary: dict) -> list[str]:
         L.append("\nPer-category B−A gap:\n")
         L.append("| category | n tasks | "
                  + " | ".join(cat_models + ["pooled"]) + " |")
-        L.append("|" + "---|" * (len(cat_models) + 2))
+        L.append("|" + "---|" * (len(cat_models) + 3))
         for cat in cats:
             n_t = ""
             for m in cat_models:

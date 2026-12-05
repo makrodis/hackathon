@@ -108,7 +108,7 @@ def run_one(task, model_cfg, condition, repeat, passage, settings,
 
 def run_suite(suite_dir: Path, models, conditions, repeats, settings,
               dry_run, token, out_base: Path, max_tasks: int | None,
-              concurrency: int) -> int:
+              concurrency: int, retry_errors: bool = False) -> int:
     """Run one suite; return count of new records."""
     name = suite_dir.name
     tasks, pool, errors = suites.load_suite(suite_dir)
@@ -147,8 +147,18 @@ def run_suite(suite_dir: Path, models, conditions, repeats, settings,
     for r in suites.load_jsonl(spend_path)[0]:
         _spend[name] += r.get("est_usd", 0.0)
 
+    existing = suites.load_jsonl(out_path)[0]
+    if retry_errors and any(r.get("status") != "ok" for r in existing):
+        keep = [r for r in existing if r.get("status") == "ok"]
+        print(f"[{name}] retry-errors: dropping {len(existing) - len(keep)} error/timeout records")
+        tmp = out_path.with_suffix(".jsonl.tmp")
+        with open(tmp, "w") as f:
+            for r in keep:
+                f.write(json.dumps(r) + "\n")
+        os.replace(tmp, out_path)
+        existing = keep
     done = {(r["task_id"], r["model_alias"], r["condition"], r["repeat"])
-            for r in suites.load_jsonl(out_path)[0]}
+            for r in existing}
 
     jobs = []
     for task in tasks:
@@ -226,6 +236,8 @@ def main(argv=None) -> int:
     ap.add_argument("--max-tasks-per-suite", type=int)
     ap.add_argument("--repeats", type=int, help="override settings.repeats")
     ap.add_argument("--concurrency", type=int, help="worker threads")
+    ap.add_argument("--retry-errors", action="store_true",
+                    help="drop error/timeout records and re-run those calls")
     args = ap.parse_args(argv)
 
     client_mod.load_dotenv()
@@ -289,7 +301,7 @@ def main(argv=None) -> int:
         for sd in suite_dirs:
             total += run_suite(sd, models, conditions, repeats, settings,
                                args.dry_run, token, out_base, max_tasks,
-                               concurrency)
+                               concurrency, args.retry_errors)
     except KeyboardInterrupt:
         return 130
     print(f"All done. {total} new records -> {out_base}/<suite>/raw.jsonl")
