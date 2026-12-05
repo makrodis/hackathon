@@ -1,0 +1,142 @@
+{
+ "[[\"3.13\", []], [\"3.12\", []], \"\\ndef f():\\n    x = 1\\n    a = locals()\\n    x = 2\\n    b = locals()\\n    print(a is b, a['x'])\\n\\nf()\\n\"]": {
+  "pinned": "stdout='False 1'",
+  "contrast": "stdout='True 2'"
+ },
+ "[[\"3.14\", []], [\"3.13\", []], \"\\nclass Order:\\n    total: Money = 0\\n\\nprint(Order.total)\\n\"]": {
+  "pinned": "stdout='0'",
+  "contrast": "stdout=''; uncaught=NameError"
+ },
+ "[[\"3.14\", []], [\"3.13\", []], \"\\ntry:\\n    int(\\\"x\\\")\\nexcept ValueError, TypeError:\\n    print(\\\"caught\\\")\\n\"]": {
+  "pinned": "stdout='caught'",
+  "contrast": "stdout=''; uncaught=SyntaxError"
+ },
+ "[[\"3.14\", []], [\"3.13\", []], \"\\ndef f():\\n    try:\\n        return 1\\n    finally:\\n        return 2\\n\\nprint(f())\\n\"]": {
+  "pinned": "stdout='2'; warnings=['SyntaxWarning']",
+  "contrast": "stdout='2'"
+ },
+ "[[\"3.13\", []], [\"3.12\", []], \"\\ndef f():\\n    \\\"\\\"\\\"\\n    Usage:\\n      run\\n    \\\"\\\"\\\"\\n\\nprint(repr(f.__doc__))\\n\"]": {
+  "pinned": "stdout=\"'\\\\nUsage:\\\\n  run\\\\n'\"",
+  "contrast": "stdout=\"'\\\\n    Usage:\\\\n      run\\\\n    '\""
+ },
+ "[[\"3.15\", []], [\"3.14\", []], \"\\nlazy import yaml_missing_pkg\\nprint(\\\"startup ok\\\")\\n\\ndef load():\\n    return yaml_missing_pkg.safe_load(\\\"a: 1\\\")\\n\\ntry:\\n    load()\\nexcept ImportError as e:\\n    print(type(e).__name__)\\n\"]": {
+  "pinned": "stdout='startup ok\\nModuleNotFoundError'",
+  "contrast": "stdout=''; uncaught=SyntaxError"
+ },
+ "[[\"3.15\", []], [\"3.14\", []], \"\\ncfg = frozendict(region=\\\"us\\\", retries=3)\\nprint(isinstance(cfg, dict), hash(cfg) == hash(frozendict(retries=3, region=\\\"us\\\")))\\n\"]": {
+  "pinned": "stdout='False True'",
+  "contrast": "stdout=''; uncaught=NameError"
+ },
+ "[[\"3.15\", []], [\"3.14\", []], \"\\nwith open(\\\"legacy.txt\\\", \\\"wb\\\") as f:\\n    f.write(b\\\"caf\\\\xe9\\\")      # written by an old cp1252 tool\\n\\nwith open(\\\"legacy.txt\\\") as f:\\n    print(f.read())\\n\"]": {
+  "pinned": "stdout=''; uncaught=UnicodeDecodeError",
+  "contrast": "stdout=''; uncaught=UnicodeDecodeError"
+ },
+ "[[\"3.14\", []], [\"3.13\", []], \"\\nimport io, os, tarfile, tempfile\\nbuf = io.BytesIO()\\nwith tarfile.open(fileobj=buf, mode=\\\"w\\\") as tf:\\n    info = tarfile.TarInfo(\\\"../escape.txt\\\"); info.size = 2\\n    tf.addfile(info, io.BytesIO(b\\\"hi\\\"))\\nbuf.seek(0)\\nout = os.path.join(tempfile.mkdtemp(), \\\"out\\\"); os.makedirs(out)\\nwith tarfile.open(fileobj=buf) as tf:\\n    tf.extractall(out)\\nprint(os.path.exists(os.path.join(out, \\\"..\\\", \\\"escape.txt\\\")))\\n\"]": {
+  "pinned": "stdout=''; uncaught=tarfile.OutsideDestinationError",
+  "contrast": "stdout='True'; warnings=['DeprecationWarning']"
+ },
+ "[[\"3.12\", [\"numpy==2.4.6\"]], [\"3.12\", [\"numpy==1.26.4\"]], \"\\nimport numpy as np\\nx = np.uint8(1) + 300\\nprint(x)\\n\"]": {
+  "pinned": "stdout=''; uncaught=OverflowError",
+  "contrast": "stdout='301'"
+ },
+ "[[\"3.12\", [\"numpy==2.4.6\"]], [\"3.12\", [\"numpy==1.26.4\"]], \"\\nimport numpy as np\\nvals = [np.float64(0.5), np.int64(2)]\\nprint(vals)\\n\"]": {
+  "pinned": "stdout='[np.float64(0.5), np.int64(2)]'",
+  "contrast": "stdout='[0.5, 2]'"
+ },
+ "[[\"3.12\", [\"numpy==2.4.6\"]], [\"3.12\", [\"numpy==1.26.4\"]], \"\\nimport numpy as np\\nb = np.array([1, 2], dtype=np.int8)\\noffset = np.int64(1)\\nprint((b + offset).dtype)\\n\"]": {
+  "pinned": "stdout='int64'",
+  "contrast": "stdout='int8'"
+ },
+ "[[\"3.12\", [\"numpy==2.4.6\"]], [\"3.12\", [\"numpy==1.26.4\"]], \"\\nimport numpy as np\\nreadings = np.array([1.0], dtype=np.float16)\\nprint(readings + 1e5)\\n\"]": {
+  "pinned": "stdout='[inf]'; warnings=['RuntimeWarning']",
+  "contrast": "stdout='[100001.]'"
+ },
+ "[[\"3.12\", [\"numpy==2.4.6\"]], [\"3.12\", [\"numpy==1.26.4\"]], \"\\nimport numpy as np\\nrows = [1, 2, 3]\\na = np.array(rows, copy=False)\\nprint(a)\\n\"]": {
+  "pinned": "stdout=''; uncaught=ValueError",
+  "contrast": "stdout='[1 2 3]'"
+ },
+ "[[\"3.12\", [\"pandas==3.0.6\"]], [\"3.12\", [\"pandas==2.2.3\"]], \"\\nimport pandas as pd\\ns = pd.Series([\\\"a\\\", \\\"b\\\"])\\nprint(s.dtype, s.dtype == object)\\n\"]": {
+  "pinned": "stdout='str False'",
+  "contrast": "stdout='object True'"
+ },
+ "[[\"3.12\", [\"pandas==3.0.6\"]], [\"3.12\", [\"pandas==2.2.3\"]], \"\\nimport pandas as pd\\ndf = pd.DataFrame({\\\"a\\\": [1, 2, 3]})\\ndf[\\\"a\\\"][0] = 99\\nprint(df.loc[0, \\\"a\\\"])\\n\"]": {
+  "pinned": "stdout='1'",
+  "contrast": "stdout='99'; warnings=['FutureWarning']"
+ },
+ "[[\"3.12\", [\"pandas==3.0.6\"]], [\"3.12\", [\"pandas==2.2.3\"]], \"\\nimport pandas as pd\\nidx = pd.date_range(\\\"2024-01-01\\\", periods=3, freq=\\\"H\\\")\\nprint(idx)\\n\"]": {
+  "pinned": "stdout=''; uncaught=ValueError",
+  "contrast": "stdout=\"DatetimeIndex(['2024-01-01 00:00:00', '2024-01-01 01:00:00',\\n               '2024-01-01 02:00:00'],\\n              dtype='datetime64[ns]', freq='h')\"; warnings=['FutureWarning']"
+ },
+ "[[\"3.12\", [\"pandas==3.0.6\"]], [\"3.12\", [\"pandas==2.2.3\"]], \"\\nimport pandas as pd\\nts = pd.to_datetime([\\\"1970-01-01 00:00:01\\\"])\\nprint(ts.astype(\\\"int64\\\")[0])\\n\"]": {
+  "pinned": "stdout='1000000'",
+  "contrast": "stdout='1000000000'"
+ },
+ "[[\"3.12\", [\"pandas==3.0.6\"]], [\"3.12\", [\"pandas==2.2.3\"]], \"\\nimport pandas as pd\\nts = pd.Timestamp(\\\"2026-03-07 12:00\\\", tz=\\\"America/New_York\\\")\\nprint(ts + pd.offsets.Day(1))\\n\"]": {
+  "pinned": "stdout='2026-03-08 12:00:00-04:00'",
+  "contrast": "stdout='2026-03-08 13:00:00-04:00'"
+ },
+ "[[\"3.12\", [\"pandas==3.0.6\"]], [\"3.12\", [\"pandas==2.2.3\"]], \"\\nimport pandas as pd\\ncodes = pd.Series([\\\"a\\\", \\\"b\\\"])\\ncodes[0] = 5\\nprint(codes.tolist())\\n\"]": {
+  "pinned": "stdout=''; uncaught=TypeError",
+  "contrast": "stdout=\"[5, 'b']\""
+ },
+ "[[\"3.12\", [\"pandas==3.1.2\"]], [\"3.12\", [\"pandas==3.0.6\"]], \"\\nimport io, pandas as pd\\ncsv = io.StringIO(\\\"zip\\\\n02134\\\\n02134\\\\n10001\\\\n\\\")\\ndf = pd.read_csv(csv, dtype=\\\"category\\\")\\nprint(df[\\\"zip\\\"].cat.categories.tolist())\\n\"]": {
+  "pinned": "stdout='[2134, 10001]'",
+  "contrast": "stdout=\"['02134', '10001']\""
+ },
+ "[[\"3.12\", [\"pandas==3.1.2\"]], [\"3.12\", [\"pandas==2.2.3\"]], \"\\nimport pandas as pd\\nepochs = [1767225600, 1767229200]\\nprint(pd.to_datetime(epochs, unit=\\\"s\\\").dtype)\\n\"]": {
+  "pinned": "stdout='datetime64[us]'",
+  "contrast": "stdout='datetime64[ns]'"
+ },
+ "[[\"3.12\", [\"pydantic==2.14.4\"]], [\"3.12\", [\"pydantic==1.10.27\"]], \"\\nfrom pydantic import BaseModel\\n\\nclass Cfg(BaseModel):\\n    tags: list = []\\n    class Config:\\n        allow_mutation = False\\n\\nc = Cfg()\\ntry:\\n    c.tags = [\\\"x\\\"]\\n    print(\\\"assigned\\\", c.tags)\\nexcept Exception as e:\\n    print(type(e).__name__)\\n\"]": {
+  "pinned": "stdout=\"assigned ['x']\"; warnings=['UserWarning']",
+  "contrast": "stdout='TypeError'"
+ },
+ "[[\"3.12\", [\"pydantic==2.14.4\"]], [\"3.12\", [\"pydantic==1.10.27\"]], \"\\nfrom pydantic import BaseModel\\n\\nclass Line(BaseModel):\\n    qty: int\\n\\nprint(Line(qty=1.5))\\n\"]": {
+  "pinned": "stdout=''; uncaught=pydantic_core._pydantic_core.ValidationError",
+  "contrast": "stdout='qty=1'"
+ },
+ "[[\"3.12\", [\"pydantic==2.14.4\"]], [\"3.12\", [\"pydantic==1.10.27\"]], \"\\nfrom typing import Optional\\nfrom pydantic import BaseModel\\n\\nclass Job(BaseModel):\\n    name: str\\n    retries: Optional[int]\\n\\nprint(Job(name=\\\"nightly\\\"))\\n\"]": {
+  "pinned": "stdout=''; uncaught=pydantic_core._pydantic_core.ValidationError",
+  "contrast": "stdout=\"name='nightly' retries=None\""
+ },
+ "[[\"3.12\", [\"pydantic==2.14.4\"]], [\"3.12\", [\"pydantic==1.10.27\"]], \"\\nfrom pydantic import BaseModel\\n\\nclass User(BaseModel):\\n    name: str\\n    tags: list[str] = []\\n\\nprint(User(name=\\\"a\\\", tags=[\\\"x\\\"]).json())\\n\"]": {
+  "pinned": "stdout='{\"name\":\"a\",\"tags\":[\"x\"]}'",
+  "contrast": "stdout='{\"name\": \"a\", \"tags\": [\"x\"]}'"
+ },
+ "[[\"3.12\", [\"sqlalchemy==2.0.59\"]], [\"3.12\", [\"sqlalchemy==1.4.54\"]], \"\\nimport sqlalchemy as sa\\neng = sa.create_engine(\\\"sqlite://\\\")\\nwith eng.connect() as conn:\\n    print(conn.execute(\\\"select 1\\\").scalar())\\n\"]": {
+  "pinned": "stdout=''; uncaught=sqlalchemy.exc.ObjectNotExecutableError",
+  "contrast": "stdout='1'"
+ },
+ "[[\"3.12\", [\"sqlalchemy==2.0.59\"]], [\"3.12\", [\"sqlalchemy==1.4.54\"]], \"\\nimport sqlalchemy as sa\\neng = sa.create_engine(\\\"sqlite:///app.db\\\")\\nwith eng.begin() as c:\\n    c.execute(sa.text(\\\"create table if not exists t (x int)\\\"))\\nwith eng.connect() as c:\\n    c.execute(sa.text(\\\"insert into t values (1)\\\"))\\nwith eng.connect() as c:\\n    print(c.execute(sa.text(\\\"select count(*) from t\\\")).scalar())\\n\"]": {
+  "pinned": "stdout='0'",
+  "contrast": "stdout='1'"
+ },
+ "[[\"3.12\", [\"sqlalchemy==2.1.10\", \"psycopg2-binary\", \"psycopg[binary]\"]], [\"3.12\", [\"sqlalchemy==2.0.59\", \"psycopg2-binary\", \"psycopg[binary]\"]], \"\\nimport sqlalchemy as sa\\neng = sa.create_engine(\\\"postgresql://app:secret@db.internal/app\\\")\\nprint(eng.dialect.driver)\\n\"]": {
+  "pinned": "stdout='psycopg'",
+  "contrast": "stdout='psycopg2'"
+ },
+ "[[\"3.14\", []], [\"3.13\", []], \"\\nimport ast\\n\\nclass Counter(ast.NodeVisitor):\\n    def __init__(self):\\n        self.n = 0\\n    def visit_Num(self, node):\\n        self.n += 1\\n\\nc = Counter()\\nc.visit(ast.parse(\\\"total = 1 + 2\\\"))\\nprint(c.n)\\n\"]": {
+  "pinned": "stdout='0'",
+  "contrast": "stdout='2'"
+ },
+ "[[\"3.14\", []], [\"3.13\", []], \"\\nclass Qty:\\n    def __trunc__(self):\\n        return 3\\n\\nprint(int(Qty()))\\n\"]": {
+  "pinned": "stdout=''; uncaught=TypeError",
+  "contrast": "stdout='3'; warnings=['DeprecationWarning']"
+ },
+ "[[\"3.14\", []], [\"3.13\", []], \"\\nimport asyncio\\n\\nloop = asyncio.get_event_loop()\\nprint(type(loop).__name__)\\n\"]": {
+  "pinned": "stdout=''; uncaught=RuntimeError",
+  "contrast": "stdout='_UnixSelectorEventLoop'; warnings=['DeprecationWarning']"
+ },
+ "[[\"3.15\", []], [\"3.14\", []], \"\\nfrom datetime import datetime\\n\\nd = datetime.strptime(\\\"03-15\\\", \\\"%m-%d\\\")\\nprint(d.year, d.month, d.day)\\n\"]": {
+  "pinned": "stdout=''; uncaught=ValueError",
+  "contrast": "stdout='1900 3 15'; warnings=['DeprecationWarning']"
+ },
+ "[[\"3.12\", [\"numpy==2.4.6\"]], [\"3.12\", [\"numpy==2.3.5\"]], \"\\nimport numpy as np\\ny = [1.0, 2.0, 3.0]\\nprint(np.trapz(y))\\n\"]": {
+  "pinned": "stdout=''; uncaught=AttributeError",
+  "contrast": "stdout='4.0'; warnings=['DeprecationWarning']"
+ },
+ "[[\"3.12\", [\"numpy==2.5.5\"]], [\"3.12\", [\"numpy==2.4.6\"]], \"\\nimport numpy as np\\nu = [1, 2]\\nv = [3, 4]\\nprint(np.cross(u, v))\\n\"]": {
+  "pinned": "stdout=''; uncaught=ValueError",
+  "contrast": "stdout='-2'; warnings=['DeprecationWarning']"
+ }
+}
