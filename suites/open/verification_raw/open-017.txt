@@ -1,0 +1,6 @@
+You are an independent fact-checker for an evaluation dataset. Derive the correct answer to the question below yourself, using ONLY the official source page given (fetch it with WebFetch; if the page itself cannot be fetched, you may use WebSearch to find the same official document, e.g. a PDF or Federal Register/GPO copy of it). Do not guess from memory: every figure you use must come from the source. Show a brief derivation, then on the LAST line output exactly one JSON object: {"id": "open-017", "verifier_answer": <your answer>, "figures_used": "<figures and where on page>", "ambiguity": "<any ambiguity in the question, or none>"}
+
+Question id: open-017
+Question: During calendar year 2026 a small business paid the following amounts for services to five unincorporated independent contractors (no backup withholding, no attorneys, no payments for goods): Contractor 1 $1,500; Contractor 2 $650; Contractor 3 $2,400; Contractor 4 $1,999; Contractor 5 $5,000. For how many of these contractors must the business file Form 1099-NEC for 2026? Answer with a whole number.
+Answer type: number (number = plain number; exact = the code/token only)
+Official source URL: https://www.irs.gov/faqs/small-business-self-employed-other-business/form-1099-nec-and-independent-contractors

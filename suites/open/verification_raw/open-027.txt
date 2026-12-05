@@ -1,0 +1,6 @@
+You are an independent fact-checker for an evaluation dataset. Derive the correct answer to the question below yourself, using ONLY the official source page given (fetch it with WebFetch; if the page itself cannot be fetched, you may use WebSearch to find the same official document, e.g. a PDF or Federal Register/GPO copy of it). Do not guess from memory: every figure you use must come from the source. Show a brief derivation, then on the LAST line output exactly one JSON object: {"id": "open-027", "verifier_answer": <your answer>, "figures_used": "<figures and where on page>", "ambiguity": "<any ambiguity in the question, or none>"}
+
+Question id: open-027
+Question: A Florida restaurant employs a server who qualifies as a tipped employee under the FLSA, and the employer takes the maximum tip credit allowed under Florida law. In a workweek in March 2027 the server works 32 hours (no overtime) and her tips more than cover the minimum wage. What is the minimum total direct (cash) wage the employer must pay her for that week? Answer in dollars and cents.
+Answer type: number (number = plain number; exact = the code/token only)
+Official source URL: https://www.flsenate.gov/Laws/Constitution

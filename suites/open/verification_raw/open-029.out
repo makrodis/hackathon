@@ -1,0 +1,5 @@
+Her wages are $260,000, which is $60,000 over the employer withholding threshold of $200,000. That threshold applies to every filing status, so her joint filing and her spouse's lack of wages don't change it. The joint $250,000 threshold only matters for her final tax liability on her return.
+
+Additional Medicare Tax withholding = 0.9% × ($260,000 − $200,000) = 0.009 × $60,000 = **$540**.
+
+{"id": "open-029", "verifier_answer": 540, "figures_used": "IRS TC560: Additional Medicare Tax rate 0.9%. Employer must withhold on wages over $200,000 in a calendar year, without regard to filing status. The $250,000 MFJ threshold applies only to the employee's liability on the return.", "ambiguity": "none (the question says to exclude the regular 1.45% Medicare tax, and the employer withholding threshold is $200,000 regardless of filing status)"}

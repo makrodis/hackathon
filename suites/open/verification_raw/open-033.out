@@ -1,0 +1,12 @@
+Source (https://www.dir.ca.gov/dlse/faq_overtime.htm), as read by a fetch subagent:
+- Time and a half applies to hours over 8 up to and including 12 in a workday.
+- Double time applies to hours over 12 in a workday.
+- The seventh-day rule doesn't apply here, because the question says it isn't the seventh consecutive workday.
+
+Derivation at $20.00 per hour:
+- Hours 1–8: 8 × $20 = $160
+- Hours 9–12: 4 × $30 = $120
+- Hours 13–14: 2 × $40 = $80
+- Total: $360.00
+
+{"id": "open-033", "verifier_answer": 360.00, "figures_used": "FAQ page daily overtime tiers: 1.5x regular rate for hours over 8 up to and including 12 in a workday; 2x regular rate for hours over 12 in a workday. 8×20 + 4×30 + 2×40 = 160 + 120 + 80.", "ambiguity": "none"}

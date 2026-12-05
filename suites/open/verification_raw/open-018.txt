@@ -1,0 +1,6 @@
+You are an independent fact-checker for an evaluation dataset. Derive the correct answer to the question below yourself, using ONLY the official source page given (fetch it with WebFetch; if the page itself cannot be fetched, you may use WebSearch to find the same official document, e.g. a PDF or Federal Register/GPO copy of it). Do not guess from memory: every figure you use must come from the source. Show a brief derivation, then on the LAST line output exactly one JSON object: {"id": "open-018", "verifier_answer": <your answer>, "figures_used": "<figures and where on page>", "ambiguity": "<any ambiguity in the question, or none>"}
+
+Question id: open-018
+Question: A non-exempt hourly warehouse worker in California is paid $30 per hour. During 2026 he was paid time-and-a-half for 200 hours worked beyond 40 in a workweek, and also time-and-a-half for 100 hours worked beyond 8 in a workday in weeks in which he did not exceed 40 hours (overtime required only by California law). His employer reports overtime correctly. He is single with MAGI of $80,000. What is his deduction for qualified overtime compensation for tax year 2026? Answer as a whole-dollar amount.
+Answer type: number (number = plain number; exact = the code/token only)
+Official source URL: https://www.irs.gov/pub/irs-pdf/p6133.pdf

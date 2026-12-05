@@ -1,0 +1,14 @@
+Her 2027 Part B premium is $209.40 a month, so $2,512.80 for the year. I did not read the IRMAA table itself, because it is an image in the PDF. The answer rests on the threshold sentence in the notice text.
+
+**Derivation**
+- The notice says "The Part B standard monthly premium rate for all enrollees for 2027 is $209.40."
+- It also says the income-related adjustment starts above "$112,000 for a beneficiary filing an individual income tax return and $224,000 for a beneficiary filing a joint tax return."
+- Her MAGI of $110,500 is below $112,000, so she owes no income-related adjustment and pays the standard rate.
+- $209.40 × 12 = $2,512.80.
+
+**Where the figures came from**
+- A fetch subagent read the standard premium and the $112,000 threshold from the notice's text (the govinfo HTML copy of 91 FR 74570). I did not see that text myself.
+- The two table images I opened (Tables 3 and 4) were actuarial-rate tables, not the IRMAA table.
+- The govinfo PDF is a scan, so I could not read it directly.
+
+{"id": "open-022", "verifier_answer": 2512.80, "figures_used": "2027 standard monthly Part B premium $209.40 and individual-return income threshold $112,000 (from notice text, 91 FR 74570, 2026-23601); $110,500 < $112,000 so no IRMAA; 209.40 x 12 = 2512.80. IRMAA table image itself not directly read.", "ambiguity": "none (minor: IRMAA table was an unreadable image; relied on threshold sentence in notice text)"}

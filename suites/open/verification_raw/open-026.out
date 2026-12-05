@@ -1,0 +1,12 @@
+**Derivation**
+
+- The source (DIR News Release 2026-66) says California's statewide minimum wage rises to **$17.40 per hour** on January 1, 2027. The first full week of February 2027 falls after that date. February 1, 2027 is a Monday, so the week is Monday–Friday.
+- The release doesn't state the overtime rules. I applied them from general California law, not from the page.
+- California daily overtime pays 1.5× for hours over 8 in a day. Each 9-hour day is 8 regular hours plus 1 overtime hour. Over 5 days that is 40 regular hours and 5 overtime hours.
+- Weekly overtime (over 40 hours) gives the same 5 hours. Those hours are not paid twice.
+- Overtime rate: 17.40 × 1.5 = $26.10 per hour.
+- Regular pay: 40 × 17.40 = $696.00.
+- Overtime pay: 5 × 26.10 = $130.50.
+- Total: 696.00 + 130.50 = **$826.50**.
+
+{"id": "open-026", "verifier_answer": 826.50, "figures_used": "Statewide minimum wage of $17.40/hr effective Jan 1, 2027 (page headline and first paragraph). The 1.5x overtime rule for hours over 8 per day or 40 per week is general California law and does not appear on the page.", "ambiguity": "Minor. The page gives only the wage rate, not the overtime rule. Daily and weekly overtime overlap here, so there is no double counting and the answer is unambiguous. It assumes no alternative workweek schedule and no meal-break premiums."}

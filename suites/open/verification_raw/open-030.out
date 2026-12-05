@@ -1,0 +1,13 @@
+Derivation, using figures from the IRS page (Topic 559):
+
+- The page sets the NIIT rate at 3.8%.
+- It applies that rate to the lesser of net investment income (NII) or the excess of MAGI over the threshold.
+- The threshold for married filing jointly is $250,000.
+- MAGI excess = $300,000 − $250,000 = $50,000.
+- NII = $80,000.
+- The lesser of the two is $50,000.
+- NIIT = 3.8% × $50,000 = $1,900.
+
+The page gives no separate 2026 figures. Its thresholds are fixed amounts that are not indexed for inflation, so they apply to 2026 as listed.
+
+{"id": "open-030", "verifier_answer": 1900, "figures_used": "3.8% NIIT rate; MFJ MAGI threshold $250,000; tax is on the lesser of NII ($80,000) or MAGI excess ($300,000-$250,000=$50,000) — all from the IRS Topic 559 page", "ambiguity": "none (the page lists thresholds without a year-specific 2026 figure, but they are fixed statutory amounts)"}

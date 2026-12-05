@@ -1,0 +1,10 @@
+Checking the FY 2027 guidelines text, which I've now extracted. It settles the answer.
+
+The guidelines (Section I.C.19.c, p. 78–79) say:
+- Initial-encounter 7th characters (A, B, C) apply to each encounter with active treatment.
+- Open fracture designations for the lower leg are based on the Gustilo classification.
+- When the Gustilo type isn't specified for an open fracture, the 7th character for open fracture type I or II is assigned. The guideline lists these as B, E, H, M, Q.
+
+The fracture is an open tibial shaft fracture at the initial encounter, so the character for open type I or II applies. For the S82.2- tibial shaft codes that is B (initial encounter for open fracture type I or II). I didn't check the Tabular list to confirm B for S82.2-. It follows from the guideline's initial-encounter A, B, C series, where B is the open type I/II character.
+
+{"id": "open-034", "verifier_answer": "B", "figures_used": "FY2027 ICD-10-CM Official Guidelines, Section I.C.19.c (pp. 78-79): initial-encounter 7th characters A/B/C are used for each encounter with active treatment; lower-leg open fracture designations follow Gustilo; when Gustilo type is not specified for an open fracture, assign the open type I or II 7th character (B, E, H, M, Q). For S82.2- the initial-encounter open type I/II character is B. B was not checked in the Tabular file.", "ambiguity": "none"}

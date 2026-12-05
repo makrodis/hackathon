@@ -1,0 +1,11 @@
+Net FUTA tax = 4 employees × $7,000 × 0.6% = $168.
+
+Derivation from the IRS Tax Topic 759 page:
+- The page says the FUTA tax rate is 6.0% on the first $7,000 paid to each employee. Each employee here earned more than $20,000, so each has $7,000 of taxable wages.
+- Taxable wages are 4 × $7,000 = $28,000.
+- The page says an employer entitled to the maximum 5.4% credit has an effective rate of 0.6% after credit. The employer here is not in a credit reduction state and paid all state contributions on time, so it gets the full credit.
+- Net FUTA = $28,000 × 0.006 = $168.
+
+One thing to note: the fetched page text refers to Form 940 "for 2025", but the page was last updated 09-Nov-2026. I used the 6.0% rate, $7,000 wage base and 5.4% credit as the page states them. The year reference doesn't change them.
+
+{"id": "open-031", "verifier_answer": 168, "figures_used": "TC759: FUTA rate 6.0% on first $7,000 per employee; max credit 5.4%; net rate 0.6% after full credit. 4 x $7,000 = $28,000 x 0.6% = $168", "ambiguity": "Minor: the page text mentions Form 940 'for 2025' although it was last updated 09-Nov-2026. This doesn't change the rate or wage base. Otherwise none."}

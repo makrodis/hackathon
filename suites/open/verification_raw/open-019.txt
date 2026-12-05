@@ -1,0 +1,6 @@
+You are an independent fact-checker for an evaluation dataset. Derive the correct answer to the question below yourself, using ONLY the official source page given (fetch it with WebFetch; if the page itself cannot be fetched, you may use WebSearch to find the same official document, e.g. a PDF or Federal Register/GPO copy of it). Do not guess from memory: every figure you use must come from the source. Show a brief derivation, then on the LAST line output exactly one JSON object: {"id": "open-019", "verifier_answer": <your answer>, "figures_used": "<figures and where on page>", "ambiguity": "<any ambiguity in the question, or none>"}
+
+Question id: open-019
+Question: A part-time worker's only covered earnings in calendar year 2027 are $7,700 of wages. How many Social Security credits (quarters of coverage) will she earn for 2027? Answer with a whole number.
+Answer type: number (number = plain number; exact = the code/token only)
+Official source URL: https://www.govinfo.gov/content/pkg/FR-2026-10-26/pdf/2026-21796.pdf

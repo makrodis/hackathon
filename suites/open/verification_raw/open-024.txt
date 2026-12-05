@@ -1,0 +1,6 @@
+You are an independent fact-checker for an evaluation dataset. Derive the correct answer to the question below yourself, using ONLY the official source page given (fetch it with WebFetch; if the page itself cannot be fetched, you may use WebSearch to find the same official document, e.g. a PDF or Federal Register/GPO copy of it). Do not guess from memory: every figure you use must come from the source. Show a brief derivation, then on the LAST line output exactly one JSON object: {"id": "open-024", "verifier_answer": <your answer>, "figures_used": "<figures and where on page>", "ambiguity": "<any ambiguity in the question, or none>"}
+
+Question id: open-024
+Question: Neurology office visit on February 18, 2026. The neurologist documents 'relapsing-remitting multiple sclerosis'; there is no mention of progressive disease. Which ICD-10-CM code reports the multiple sclerosis? Answer with the code only.
+Answer type: exact (number = plain number; exact = the code/token only)
+Official source URL: https://www.cms.gov/medicare/coding-billing/icd-10-codes

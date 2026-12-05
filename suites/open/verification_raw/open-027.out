@@ -1,0 +1,9 @@
+**Derivation**
+
+- Source (Fla. Const. art. X, §24(c)): the minimum wage reaches $15.00 per hour on Sept. 30, 2026. The first inflation adjustment is calculated from Sept. 30, 2027 and takes effect Jan. 1, 2028. So in March 2027 the rate is $15.00.
+- Source: tipped employees who meet FLSA tip-credit eligibility can have tips credited "up to the amount of the allowable FLSA tip credit in 2003."
+- The page doesn't give the 2003 dollar figure. It comes from outside the page: the 2003 federal minimum wage was $5.15 and the FLSA minimum cash wage for tipped employees was $2.13, so the credit was $5.15 − $2.13 = $3.02. I took this from memory, not from the source, so it is the one figure not verified against the page.
+- Minimum direct cash wage = $15.00 − $3.02 = $11.98 per hour.
+- Weekly total = 32 × $11.98 = $383.36.
+
+{"id": "open-027", "verifier_answer": 383.36, "figures_used": "Fla. Const. art. X §24(c): minimum wage $15.00/hr from Sept 30, 2026, with the next adjustment effective Jan 1, 2028. Tip credit capped at the allowable FLSA tip credit in 2003. The 2003 figure of $3.02 ($5.15 federal minimum wage minus $2.13 cash wage) is not on the page and comes from outside it. Cash wage is $15.00 − $3.02 = $11.98/hr, times 32 hours = $383.36.", "ambiguity": "The source page does not state the dollar amount of the 2003 FLSA tip credit. The $3.02 figure comes from outside the page ($5.15 − $2.13). The question's phrase 'maximum tip credit allowed under Florida law' could be misread as the current FLSA credit of $5.12, which would give $316.16. The constitution's 2003 reference supports $3.02."}

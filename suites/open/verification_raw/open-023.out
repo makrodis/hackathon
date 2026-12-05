@@ -1,0 +1,9 @@
+A visit on December 2, 2026 falls in FY2027, which runs from October 1, 2026 to September 30, 2027. The FY2027 code set therefore applies.
+
+**Derivation:**
+- I downloaded the CMS "2027 Code Descriptions in Tabular Order" ZIP from the source page. In `icd10cm_codes_2027.txt` and `icd10cm_order_2027.txt`, I4982 is a valid billable code titled "Ventricular bigeminy".
+- The 2027 addenda file shows the changes: it deletes I498 and adds I4981 (Brugada syndrome), I4982 (Ventricular bigeminy) and I4989 (Other specified cardiac arrhythmias not elsewhere classified).
+- Before FY2027, ventricular bigeminy would likely have gone to I493 (Ventricular premature depolarization). I4982 now names it specifically, so I4982 applies.
+- The assessment documents only ventricular bigeminy, with no other arrhythmia, ischemia or cardiomyopathy. No additional codes are needed.
+
+{"id": "open-023", "verifier_answer": "I4982", "figures_used": "CMS 2027 Code Descriptions in Tabular Order ZIP: icd10cm_codes_2027.txt and icd10cm_order_2027.txt list I4982 'Ventricular bigeminy' as a billable code. icd10cm_codes_addenda_2027.txt shows 'Delete I498' and 'Add I4981, I4982, I4989'.", "ambiguity": "Minor: the question gives no explicit statement that FY2027 applies, but the December 2, 2026 date of service falls within FY2027 (October 1, 2026 to September 30, 2027). The April 1, 2027 update is not relevant to this date. Pre-FY2027 coding would have been I493."}

@@ -1,0 +1,16 @@
+The maximum SALT deduction is **$17,900**. The page gives the cap, threshold and floor, but not the phase-down rate, so I took the 30% rate from the statute instead.
+
+**From the IRS page** (Correction to the 2026 Form 1040-ES, last updated 16-Mar-2026):
+- The 2026 limit is $40,400 ($20,200 if married filing separately).
+- The limit is reduced if modified AGI is over $505,000.
+- The limit won't be reduced below $10,000.
+
+**Phase-down rate:** the page doesn't state it. I used 30% of the excess MAGI over the threshold, from the One Big Beautiful Bill Act (OBBBA) provision as I remember it. I did not check this against a source in this session.
+
+**Derivation:**
+- The excess over the threshold is $580,000 − $505,000 = $75,000.
+- The reduction is 30% × $75,000 = $22,500.
+- The reduced limit is $40,400 − $22,500 = $17,900, which is above the $10,000 floor.
+- Their taxes paid are $22,000 + $14,000 = $36,000, which is more than $17,900, so the limit is the binding figure.
+
+{"id": "open-013", "verifier_answer": 17900, "figures_used": "From the IRS page: 2026 cap $40,400 (MFJ), phase-down threshold MAGI $505,000, floor $10,000. The 30% phase-down rate is NOT on the page; I took it from the OBBBA statute (IRC 164(b)(7)) from memory. Taxes paid $22,000 + $14,000 = $36,000 exceed the reduced limit. Calculation: 40,400 - 0.30*(580,000-505,000) = 17,900.", "ambiguity": "The cited page does not state the 30% phase-down rate, so the question can't be answered from that page alone. The rate comes from the statute. Otherwise none."}

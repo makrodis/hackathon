@@ -1,0 +1,16 @@
+The code is J34830. October 20, 2026 falls in FY 2027, which began October 1, 2026, so I used the FY 2027 files.
+
+1. The CMS ICD-10-CM page links "2027 Code Descriptions in Tabular Order". I downloaded and unzipped it.
+2. `icd10cm_codes_2027.txt` lists these five new codes:
+   - J34830: Odontogenic sinusitis, maxillary sinus
+   - J34831: Odontogenic sinusitis, ethmoid sinus
+   - J34832: Odontogenic sinusitis, frontal sinus
+   - J34833: Odontogenic sinusitis, sphenoid sinus
+   - J34839: Odontogenic sinusitis, unspecified
+3. `icd10cm_codes_addenda_2027.txt` and `icd10cm_order_addenda_2027.txt` show the same codes as additions under the new subcategory J3483, "Odontogenic sinusitis".
+4. The right maxillary sinus is documented as the site, so J34830 is the match. The code doesn't specify laterality.
+5. The J32 codes, such as J320 (chronic maxillary sinusitis), don't fit because the physician documents an odontogenic cause.
+
+I didn't check the tabular PDF for Excludes or "code also" notes under J3483. I also didn't check the FY 2027 guidelines.
+
+{"id": "open-025", "verifier_answer": "J34830", "figures_used": "FY2027 ICD-10-CM code descriptions (icd10cm_codes_2027.txt, plus the 2027 addenda files showing J3483 as new): J34830 'Odontogenic sinusitis, maxillary sinus'. Date of service 10/20/2026 is in FY2027, which began 10/1/2026.", "ambiguity": "Minor: the code applies only because the date of service is on or after 10/1/2026. Before that date, no odontogenic sinusitis code existed. The question doesn't say whether the sinusitis is acute or chronic, but J34830 doesn't depend on that. I did not check the tabular PDF for Excludes or 'code also' notes."}

@@ -1,0 +1,9 @@
+A February 18, 2026 date of service falls in the FY2026 code set, which runs Oct 1, 2025 to Mar 31, 2026. I used the FY2026 files linked from the CMS page, not the 2027 ones.
+
+- In `icd10cm_codes_2026.txt` (from `2026-code-descriptions-tabular-order.zip`), the G35 category is split into subcodes. G35A is "Relapsing-remitting multiple sclerosis".
+- The 2026 addenda file lists "Delete: G35 Multiple sclerosis" and "Add: G35A Relapsing-remitting multiple sclerosis". So plain G35 is no longer a valid code.
+- The progressive codes (G35B0–G35C2) don't apply because the note says nothing about progressive disease. G35D (MS, unspecified) doesn't apply either because the type is documented.
+
+I didn't open the April 1, 2026 update files. I assumed they don't change G35A, and nothing I read suggests they do. The code is G35.A in ICD-10-CM's dotted format.
+
+{"id": "open-024", "verifier_answer": "G35.A", "figures_used": "FY2026 icd10cm_codes_2026.txt (from 2026-code-descriptions-tabular-order.zip, linked on the CMS page): G35A = Relapsing-remitting multiple sclerosis; 2026 addenda: Delete G35, Add G35A–G35D. DOS 2/18/2026 falls in FY2026 (Oct 1, 2025–Mar 31, 2026).", "ambiguity": "The code is G35.A, with the dot as ICD-10-CM prints it (the file lists G35A without the dot). The CMS page's headline files are FY2027, but a DOS of Feb 18, 2026 uses the FY2026 code set. I did not check the April 1, 2026 update files."}
