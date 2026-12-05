@@ -1,0 +1,16 @@
+Her 2026 regular federal income tax is $7,912, using the standard deduction and brackets from the IRS page.
+
+**Figures from the IRS page (IR-2025-103):**
+- The 2026 standard deduction for single filers is $16,100.
+- The 2026 single-filer brackets begin at these income levels: 10% at $0, 12% above $12,400, 22% above $50,400, and 24% above $105,700.
+
+I did not fetch the page myself. A subagent read it and reported these figures back, so I relied on its report.
+
+**Derivation:**
+- Taxable income is $76,100 − $16,100 = $60,000.
+- The 10% bracket covers the first $12,400, which is $1,240.
+- The 12% bracket covers $12,400 to $50,400, which is $38,000 × 12% = $4,560.
+- The 22% bracket covers $50,400 to $60,000, which is $9,600 × 22% = $2,112.
+- The total is $1,240 + $4,560 + $2,112 = $7,912.
+
+{"id": "open-001", "verifier_answer": 7912, "figures_used": "IRS IR-2025-103 page: 2026 single standard deduction $16,100; single brackets 10% to $12,400, 12% to $50,400, 22% to $105,700 (taxable income $60,000)", "ambiguity": "none (the page is labeled archival, but the figures are the official 2026 amounts)"}

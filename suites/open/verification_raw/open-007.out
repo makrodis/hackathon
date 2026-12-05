@@ -1,0 +1,9 @@
+**Derivation**
+
+- The source page says: "For beneficiaries in skilled nursing facilities, the daily coinsurance for days 21 through 100 of extended care services in a benefit period will be $217.00 in 2026." The Part A table also lists $217.
+- The page gives no coinsurance amount for days 1–20. Medicare covers those days in full after a qualifying stay, so the coinsurance is $0. That $0 comes from Medicare's standard rule and not from this page.
+- Days 1–20 cost $0.
+- Days 21–40 are 20 days at $217, which is $4,340.
+- The total for 40 days is $4,340.
+
+{"id": "open-007", "verifier_answer": 4340, "figures_used": "2026 SNF coinsurance days 21-100 = $217.00/day (Part A Deductible and Coinsurance Amounts section/table of the CMS 2026 fact sheet); days 1-20 = $0 (standard Medicare rule, not stated on the page); 20 days x $217 = $4,340", "ambiguity": "Minor: the page states only the days 21-100 rate. The $0 for days 1-20 comes from standard Medicare rules, not the page. Otherwise none, since all the days fall in 2026 and the same benefit period."}

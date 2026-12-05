@@ -1,0 +1,8 @@
+The IRS page gives a 2027 annual gift exclusion of $20,000 per donee. The subagent that fetched the page quoted this sentence: "For calendar year 2027, the annual exclusion for gifts increases to $20,000, up from $19,000 for calendar year 2026." I didn't read the page myself.
+
+- Each adult child: $26,000 − $20,000 = $6,000 taxable.
+- Two children: 2 × $6,000 = $12,000.
+- Niece: $15,000 is under $20,000, so $0 taxable.
+- Total taxable gifts: $12,000.
+
+{"id": "open-003", "verifier_answer": 12000, "figures_used": "2027 annual gift exclusion = $20,000 (IRS release IR-2026-133, Nov. 5, 2026, gift-tax bullet: 'annual exclusion for gifts increases to $20,000, up from $19,000 for 2026')", "ambiguity": "none (the page was read by a fetch subagent, not directly)"}

@@ -1,0 +1,10 @@
+The employer has 120 employees, so it counts as a large employer (51 or more). The 2027 figures come from L&I news release 26-17.
+
+- The 2027 minimum wage is $17.73 an hour.
+- For employers with 51 or more employees, the multiplier rises from 2.25 to 2.5 on Jan. 1, 2027.
+- The weekly threshold is $1,773.00, which is $92,196.00 a year. Both match 2.5 × $17.73 × 40 hours, with the annual figure being the weekly one times 52.
+- The employee currently earns $85,000, so the minimum raise is $92,196 − $85,000 = **$7,196**.
+
+I did not fetch the linked 2027 salary threshold schedule PDF. All figures come from the release page itself.
+
+{"id": "open-010", "verifier_answer": 7196, "figures_used": "L&I news release 26-17: 2027 minimum wage $17.73/hr; employers with 51+ employees must pay exempt EAP employees 2.5x minimum wage = $1,773.00/week = $92,196.00/year starting Jan 1, 2027 (small employers with 50 or fewer: $82,976.40, which does not apply to 120 employees). Raise = 92,196 - 85,000 = 7,196", "ambiguity": "none (employer has 120 employees, so the 51+ large-employer threshold applies; the question says 'minimum annual raise', and the threshold is stated as 'at least' $92,196.00, so a raise of exactly $7,196 meets it)"}

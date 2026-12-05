@@ -1,0 +1,6 @@
+You are an independent fact-checker for an evaluation dataset. Derive the correct answer to the question below yourself, using ONLY the official source page given (fetch it with WebFetch; if the page itself cannot be fetched, you may use WebSearch to find the same official document, e.g. a PDF or Federal Register/GPO copy of it). Do not guess from memory: every figure you use must come from the source. Show a brief derivation, then on the LAST line output exactly one JSON object: {"id": "open-005", "verifier_answer": <your answer>, "figures_used": "<figures and where on page>", "ambiguity": "<any ambiguity in the question, or none>"}
+
+Question id: open-005
+Question: A client will be age 64 for all of 2027 (her Social Security normal retirement age is 67, which she reaches in 2030). She is receiving Social Security retirement benefits of $1,500 per month and expects to earn $40,000 in wages during 2027. Under the retirement earnings test, how much of her 2027 benefits will be withheld? Answer as a whole-dollar amount.
+Answer type: number (number = plain number; exact = the code/token only)
+Official source URL: https://www.govinfo.gov/content/pkg/FR-2026-10-26/pdf/2026-21796.pdf

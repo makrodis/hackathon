@@ -1,0 +1,23 @@
+Output from command in shell 1ff16a:
+Derivation (the only figure that comes from the source is the wage base):
+
+- The SSA notice, "Cost-of-Living Increase and Other Determinations for 2027" (FR Doc. 2026-21796, 91 FR, Oct. 26, 2026), says: "The OASDI contribution and benefit base is $192,300 for remuneration paid in 2027."
+- I got this from the govinfo.gov HTML copy of the notice, through a fetch subagent. I couldn't read the PDF directly.
+- The notice doesn't state the 6.2% rate. The question supplies it.
+- Total wages are $120,000 + $100,000 = $220,000.
+- Total OASDI tax withheld is $220,000 × 6.2% = $13,640.00.
+- The most OASDI tax she owes for the year is $192,300 × 6.2% = $11,922.60.
+- Excess tax is $13,640.00 − $11,922.60 = $1,717.40. As a check, ($220,000 − $192,300) × 6.2% = $27,700 × 6.2% = $1,717.40.
+
+This assumes both employers withheld correctly and the employee isn't a railroad worker.
+
+{"id": "open-004", "verifier_answer": 1717.40, "figures_used": "2027 OASDI contribution and benefit base $192,300 (SSA Cost-of-Living Increase and Other Determinations for 2027, FR 2026-21796, wage-base statement); 6.2% rate and wages from the question", "ambiguity": "The 6.2% rate is not stated in the source and comes from the question. The excess-credit mechanism (Form 1040 excess Social Security credit) is not in the source either. Otherwise none."}
+
+real	0m36.762s
+user	0m2.721s
+sys	0m0.913s
+
+
+Exit code: 0
+
+`| tail -15` was parsed out (15 of 17 total lines shown).

@@ -1,0 +1,8 @@
+The code is M67A02. The date of service is November 12, 2026, which falls in FY 2027. FY 2027 runs from October 1, 2026 to September 30, 2027. The FY 2027 code set is the one that applies.
+
+- **Code title:** The FY 2027 Code Descriptions in Tabular Order file (`icd10cm_codes_2027.txt`) lists "M67A02 Plantar fasciitis, left foot."
+- **Why it is new:** The FY 2027 addenda file (`icd10cm_codes_addenda_2027.txt`) adds M67A01, M67A02 and M67A09. The same file deletes M722 and replaces it with M7220, M7221 and M7222.
+- **Why not M72.2x:** The M722 replacements (M7220, M7221, M7222) are titled "Plantar fascial fibromatosis" and exist only for fibromatosis. The question rules that out.
+- **Why not the right foot or unspecified codes:** The diagnosis is left foot, so M67A01 (right) and M67A09 (unspecified) don't apply.
+
+{"id": "open-008", "verifier_answer": "M67A02", "figures_used": "FY2027 icd10cm_codes_2027.txt (2027 Code Descriptions in Tabular Order zip): 'M67A02 Plantar fasciitis, left foot'; icd10cm_codes_addenda_2027.txt: Add M67A01/M67A02/M67A09, Delete M722, Add M7220/M7221/M7222 (fibromatosis)", "ambiguity": "none (DOS 11/12/2026 falls in FY2027, effective Oct 1, 2026; the code is written without the decimal point, as M67.A02 in formatted form)"}

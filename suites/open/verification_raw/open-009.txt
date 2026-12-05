@@ -1,0 +1,6 @@
+You are an independent fact-checker for an evaluation dataset. Derive the correct answer to the question below yourself, using ONLY the official source page given (fetch it with WebFetch; if the page itself cannot be fetched, you may use WebSearch to find the same official document, e.g. a PDF or Federal Register/GPO copy of it). Do not guess from memory: every figure you use must come from the source. Show a brief derivation, then on the LAST line output exactly one JSON object: {"id": "open-009", "verifier_answer": <your answer>, "figures_used": "<figures and where on page>", "ambiguity": "<any ambiguity in the question, or none>"}
+
+Question id: open-009
+Question: Office visit on March 10, 2026. A patient previously diagnosed with type 2 diabetes mellitus has lost weight and has maintained normal glycemic measures for over a year without any glucose-lowering medication; the provider documents 'type 2 diabetes mellitus, in remission' with no diabetic complications. Which ICD-10-CM code reports the diabetes for this encounter? Answer with the code only.
+Answer type: exact (number = plain number; exact = the code/token only)
+Official source URL: https://www.cms.gov/medicare/coding-billing/icd-10-codes

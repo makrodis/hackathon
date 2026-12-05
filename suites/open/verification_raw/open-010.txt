@@ -1,0 +1,6 @@
+You are an independent fact-checker for an evaluation dataset. Derive the correct answer to the question below yourself, using ONLY the official source page given (fetch it with WebFetch; if the page itself cannot be fetched, you may use WebSearch to find the same official document, e.g. a PDF or Federal Register/GPO copy of it). Do not guess from memory: every figure you use must come from the source. Show a brief derivation, then on the LAST line output exactly one JSON object: {"id": "open-010", "verifier_answer": <your answer>, "figures_used": "<figures and where on page>", "ambiguity": "<any ambiguity in the question, or none>"}
+
+Question id: open-010
+Question: A Washington State employer with 120 employees (no local minimum wage applies) pays a salaried, overtime-exempt marketing manager $85,000 per year. Effective January 1, 2027, what is the minimum annual raise the employer must give so that the employee still meets Washington's salary threshold for the overtime exemption? Answer as a whole-dollar amount; answer 0 if no raise is needed.
+Answer type: number (number = plain number; exact = the code/token only)
+Official source URL: https://lni.wa.gov/news-events/article/26-17

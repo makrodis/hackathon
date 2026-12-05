@@ -1,0 +1,12 @@
+The PDF wouldn't parse, so I read the HTML copy of the same notice. Next I'll do the arithmetic.
+
+Derivation (figures from the Federal Register notice, "Cost-of-Living Increase and Other Determinations for 2027"):
+- The lower exempt amount for someone under normal retirement age all year is $25,560 a year.
+- Withholding is $1 for every $2 of earnings above that amount.
+- Her excess earnings are $40,000 − $25,560 = $14,440.
+- Benefits withheld are $14,440 / 2 = $7,220.
+- Her annual benefits are $1,500 × 12 = $18,000, so the $7,220 withholding is less than that and doesn't change.
+
+I got the figures from the HTML copy of the notice, not the PDF itself.
+
+{"id": "open-005", "verifier_answer": 7220, "figures_used": "2027 lower annual exempt amount $25,560 (under NRA all year); $1 withheld per $2 of earnings over it. Source: govinfo FR-2026-10-26 doc 2026-21796, HTML version, retirement earnings test section. Annual benefits $18,000 exceed the withholding.", "ambiguity": "Minor: the withholding is computed on an annual basis, so the answer assumes no month-by-month special rule or non-service months. The PDF text could not be extracted, so the figures came from the HTML version of the same document."}

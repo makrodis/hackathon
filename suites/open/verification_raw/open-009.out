@@ -1,0 +1,8 @@
+The code is E11.A.
+
+- **Which code set applies:** March 10, 2026 falls in the Oct 1, 2025 – Mar 31, 2026 block of FY 2026. That block's file is `icd10cm_codes_2026.txt` from the CMS "2026 Code Descriptions in Tabular Order" ZIP.
+- **What the file shows:** It lists `E11A  Type 2 diabetes mellitus without complications in remission`. The April 1, 2026 file lists it too, and so does the FY 2027 file, so the code is valid for this date of service.
+- **Why not E11.9:** E11.9 is "Type 2 diabetes mellitus without complications". It describes the same patient without the remission status, which E11.A captures.
+- **What I didn't check:** I couldn't extract text from the FY 2026 guidelines PDF because `pdftotext` isn't installed here. I didn't confirm any guideline wording on remission. The choice rests on the code descriptions alone.
+
+{"id": "open-009", "verifier_answer": "E11.A", "figures_used": "CMS 2026 Code Descriptions in Tabular Order (FY2026, effective Oct 1, 2025–Mar 31, 2026), icd10cm_codes_2026.txt: 'E11A Type 2 diabetes mellitus without complications in remission' (also present in April 1, 2026 file and FY2027 file); E119 is 'Type 2 diabetes mellitus without complications'. The 2026 guidelines PDF was not text-searched.", "ambiguity": "The CMS file lists the code without the decimal point (E11A); the standard displayed format is E11.A. The question does not state the format."}

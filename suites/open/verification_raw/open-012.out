@@ -1,0 +1,10 @@
+**Answer: I13.0**
+
+**Derivation (FY 2027 guidelines, Section I.C.9.a, p. 49–50):**
+- The guidelines presume a causal link between hypertension and heart disease, and between hypertension and CKD. That is why no causal statement is needed here. It would take explicit documentation that the conditions are unrelated to break the link.
+- Heart failure (I50.-) with hypertension goes to category I11. CKD (N18) with hypertension goes to category I12.
+- Hypertension with both heart disease and CKD goes to combination category I13. The guidelines say: "a code from I13 should be used, not codes from I11 or I12."
+- For I13, the guidelines say to add a code from I50 for the type of heart failure. Here that is I50.32, chronic diastolic heart failure. They also say to add N18 for the CKD stage, which here is N18.4.
+- The guideline text doesn't give the I13 subcode. I picked I13.0 from memory: hypertensive heart and CKD with heart failure and stage 1–4 CKD. I did not check it against the FY 2027 tabular list.
+
+{"id": "open-012", "verifier_answer": "I13.0", "figures_used": "FY2027 ICD-10-CM Guidelines Section I.C.9.a.1-3 (pp. 49-50): hypertension with heart failure and CKD -> category I13, use additional I50 and N18 codes; subcode I13.0 (heart failure + CKD stage 1-4) from my knowledge of the tabular list, not verified in the FY2027 tabular files", "ambiguity": "none; the guidelines only give category I13, and I13.0 vs I13.2 depends on CKD stage (stage 4 -> I13.0)"}
