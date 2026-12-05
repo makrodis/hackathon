@@ -101,6 +101,8 @@ def chat_completion(base_url: str, model: str, messages: list[dict],
         "top_p": settings.get("top_p", 1.0),
         "max_tokens": settings["max_tokens"],
     }
+    if settings.get("reasoning_effort"):
+        payload["reasoning_effort"] = settings["reasoning_effort"]
     timeout = settings.get("timeout_s", 120)
     delay = 1.0
     last_exc: Exception | None = None

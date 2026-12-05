@@ -1,0 +1,285 @@
+{
+  "n_records": 120,
+  "n_ok": 120,
+  "n_error": 0,
+  "n_timeout": 0,
+  "has_stale": true,
+  "models": {
+    "deepseek-v4.1-flash": {
+      "conditions": {
+        "A": {
+          "accuracy": 0.7,
+          "ci95": [
+            0.4,
+            1.0
+          ],
+          "n_tasks": 10,
+          "n_records": 10,
+          "n_unparseable": 1,
+          "n_truncated": 1,
+          "n_stale": 1,
+          "n_wrong_parseable": 2
+        },
+        "B": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n_tasks": 10,
+          "n_records": 10,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_stale": 0,
+          "n_wrong_parseable": 0
+        },
+        "C": {
+          "accuracy": 0.8,
+          "ci95": [
+            0.6,
+            1.0
+          ],
+          "n_tasks": 10,
+          "n_records": 10,
+          "n_unparseable": 1,
+          "n_truncated": 1,
+          "n_stale": 1,
+          "n_wrong_parseable": 1
+        }
+      },
+      "repeat_agreement": 0.7,
+      "B_minus_A": {
+        "gap": 0.30000000000000004,
+        "ci95": [
+          0.0,
+          0.6
+        ]
+      },
+      "C_minus_A": {
+        "gap": 0.10000000000000009,
+        "ci95": [
+          0.0,
+          0.30000000000000004
+        ]
+      }
+    },
+    "glm-5.4": {
+      "conditions": {
+        "A": {
+          "accuracy": 0.8,
+          "ci95": [
+            0.5,
+            1.0
+          ],
+          "n_tasks": 10,
+          "n_records": 10,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_stale": 1,
+          "n_wrong_parseable": 2
+        },
+        "B": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n_tasks": 10,
+          "n_records": 10,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_stale": 0,
+          "n_wrong_parseable": 0
+        },
+        "C": {
+          "accuracy": 0.7,
+          "ci95": [
+            0.4,
+            1.0
+          ],
+          "n_tasks": 10,
+          "n_records": 10,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_stale": 1,
+          "n_wrong_parseable": 3
+        }
+      },
+      "repeat_agreement": 0.7,
+      "B_minus_A": {
+        "gap": 0.19999999999999996,
+        "ci95": [
+          0.0,
+          0.5
+        ]
+      },
+      "C_minus_A": {
+        "gap": -0.10000000000000009,
+        "ci95": [
+          -0.30000000000000004,
+          0.0
+        ]
+      }
+    },
+    "inkling-2-small": {
+      "conditions": {
+        "A": {
+          "accuracy": 0.8,
+          "ci95": [
+            0.5,
+            1.0
+          ],
+          "n_tasks": 10,
+          "n_records": 10,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_stale": 1,
+          "n_wrong_parseable": 2
+        },
+        "B": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n_tasks": 10,
+          "n_records": 10,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_stale": 0,
+          "n_wrong_parseable": 0
+        },
+        "C": {
+          "accuracy": 0.8,
+          "ci95": [
+            0.5,
+            1.0
+          ],
+          "n_tasks": 10,
+          "n_records": 10,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_stale": 1,
+          "n_wrong_parseable": 2
+        }
+      },
+      "repeat_agreement": 0.8,
+      "B_minus_A": {
+        "gap": 0.19999999999999996,
+        "ci95": [
+          0.0,
+          0.5
+        ]
+      },
+      "C_minus_A": {
+        "gap": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "kimi-k3.1-pro": {
+      "conditions": {
+        "A": {
+          "accuracy": 0.8,
+          "ci95": [
+            0.5,
+            1.0
+          ],
+          "n_tasks": 10,
+          "n_records": 10,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_stale": 0,
+          "n_wrong_parseable": 2
+        },
+        "B": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n_tasks": 10,
+          "n_records": 10,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_stale": 0,
+          "n_wrong_parseable": 0
+        },
+        "C": {
+          "accuracy": 0.7,
+          "ci95": [
+            0.4,
+            1.0
+          ],
+          "n_tasks": 10,
+          "n_records": 10,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_stale": 0,
+          "n_wrong_parseable": 3
+        }
+      },
+      "repeat_agreement": 0.7,
+      "B_minus_A": {
+        "gap": 0.19999999999999996,
+        "ci95": [
+          0.0,
+          0.5
+        ]
+      },
+      "C_minus_A": {
+        "gap": -0.10000000000000009,
+        "ci95": [
+          -0.30000000000000004,
+          0.0
+        ]
+      }
+    }
+  },
+  "per_category_B_minus_A": {
+    "deepseek-v4.1-flash": {
+      "autoscaling": {
+        "B_minus_A": 0.2857,
+        "n_tasks": 7
+      },
+      "quotas_limits": {
+        "B_minus_A": 0.3333,
+        "n_tasks": 3
+      }
+    },
+    "glm-5.4": {
+      "autoscaling": {
+        "B_minus_A": 0.2857,
+        "n_tasks": 7
+      },
+      "quotas_limits": {
+        "B_minus_A": 0.0,
+        "n_tasks": 3
+      }
+    },
+    "inkling-2-small": {
+      "autoscaling": {
+        "B_minus_A": 0.2857,
+        "n_tasks": 7
+      },
+      "quotas_limits": {
+        "B_minus_A": 0.0,
+        "n_tasks": 3
+      }
+    },
+    "kimi-k3.1-pro": {
+      "autoscaling": {
+        "B_minus_A": 0.2857,
+        "n_tasks": 7
+      },
+      "quotas_limits": {
+        "B_minus_A": 0.0,
+        "n_tasks": 3
+      }
+    }
+  },
+  "baseline_random": 0.14857142857142855,
+  "dry_run": false
+}
