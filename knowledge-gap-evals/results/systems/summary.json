@@ -1,0 +1,454 @@
+{
+  "n_records": 1260,
+  "n_ok": 1260,
+  "n_error": 0,
+  "n_timeout": 0,
+  "n_repeats": 3,
+  "has_stale": true,
+  "models": {
+    "deepseek-v4.1-flash": {
+      "conditions": {
+        "A": {
+          "accuracy": 0.7238095238095238,
+          "ci95": [
+            0.580952380952381,
+            0.8571428571428571
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 76,
+          "n_stale": 20,
+          "n_other_wrong": 9
+        },
+        "B": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 105,
+          "n_stale": 0,
+          "n_other_wrong": 0
+        },
+        "C": {
+          "accuracy": 0.6952380952380952,
+          "ci95": [
+            0.5523809523809524,
+            0.8380952380952381
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 73,
+          "n_stale": 20,
+          "n_other_wrong": 12
+        }
+      },
+      "repeat_agreement": 0.9238095238095239,
+      "B_minus_A": {
+        "gap": 0.2761904761904762,
+        "ci95": [
+          0.1523809523809524,
+          0.419047619047619
+        ]
+      },
+      "C_minus_A": {
+        "gap": -0.02857142857142858,
+        "ci95": [
+          -0.07619047619047614,
+          0.009523809523809601
+        ]
+      }
+    },
+    "glm-5.4": {
+      "conditions": {
+        "A": {
+          "accuracy": 0.5142857142857142,
+          "ci95": [
+            0.37142857142857144,
+            0.6666666666666666
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 3,
+          "n_truncated": 0,
+          "n_correct": 54,
+          "n_stale": 27,
+          "n_other_wrong": 21
+        },
+        "B": {
+          "accuracy": 0.9809523809523809,
+          "ci95": [
+            0.9523809523809523,
+            1.0
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 1,
+          "n_truncated": 0,
+          "n_correct": 103,
+          "n_stale": 0,
+          "n_other_wrong": 1
+        },
+        "C": {
+          "accuracy": 0.5142857142857142,
+          "ci95": [
+            0.37142857142857144,
+            0.6666666666666666
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 3,
+          "n_truncated": 0,
+          "n_correct": 54,
+          "n_stale": 26,
+          "n_other_wrong": 22
+        }
+      },
+      "repeat_agreement": 0.8285714285714286,
+      "B_minus_A": {
+        "gap": 0.4666666666666667,
+        "ci95": [
+          0.3142857142857143,
+          0.6190476190476191
+        ]
+      },
+      "C_minus_A": {
+        "gap": 0.0,
+        "ci95": [
+          -0.0761904761904762,
+          0.0761904761904762
+        ]
+      }
+    },
+    "inkling-2-small": {
+      "conditions": {
+        "A": {
+          "accuracy": 0.7238095238095238,
+          "ci95": [
+            0.580952380952381,
+            0.8571428571428571
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 76,
+          "n_stale": 22,
+          "n_other_wrong": 7
+        },
+        "B": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 105,
+          "n_stale": 0,
+          "n_other_wrong": 0
+        },
+        "C": {
+          "accuracy": 0.7142857142857143,
+          "ci95": [
+            0.5619047619047619,
+            0.8476190476190476
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 75,
+          "n_stale": 21,
+          "n_other_wrong": 9
+        }
+      },
+      "repeat_agreement": 0.9619047619047619,
+      "B_minus_A": {
+        "gap": 0.2761904761904762,
+        "ci95": [
+          0.1428571428571429,
+          0.4285714285714286
+        ]
+      },
+      "C_minus_A": {
+        "gap": -0.00952380952380949,
+        "ci95": [
+          -0.05714285714285716,
+          0.02857142857142858
+        ]
+      }
+    },
+    "kimi-k3.1-pro": {
+      "conditions": {
+        "A": {
+          "accuracy": 0.6952380952380952,
+          "ci95": [
+            0.5523809523809524,
+            0.8285714285714285
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 73,
+          "n_stale": 21,
+          "n_other_wrong": 11
+        },
+        "B": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 105,
+          "n_stale": 0,
+          "n_other_wrong": 0
+        },
+        "C": {
+          "accuracy": 0.7142857142857143,
+          "ci95": [
+            0.5619047619047619,
+            0.8571428571428571
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 75,
+          "n_stale": 23,
+          "n_other_wrong": 7
+        }
+      },
+      "repeat_agreement": 0.9333333333333333,
+      "B_minus_A": {
+        "gap": 0.3047619047619048,
+        "ci95": [
+          0.17142857142857149,
+          0.4476190476190476
+        ]
+      },
+      "C_minus_A": {
+        "gap": 0.01904761904761909,
+        "ci95": [
+          -0.03809523809523807,
+          0.06666666666666676
+        ]
+      }
+    }
+  },
+  "pooled": {
+    "conditions": {
+      "A": {
+        "accuracy": 0.6642857142857143,
+        "ci95": [
+          0.530952380952381,
+          0.7904761904761904
+        ],
+        "n_tasks": 35,
+        "n_records": 420,
+        "n_unparseable": 3,
+        "n_truncated": 0,
+        "n_correct": 279,
+        "n_stale": 90,
+        "n_other_wrong": 48
+      },
+      "B": {
+        "accuracy": 0.9952380952380953,
+        "ci95": [
+          0.9880952380952381,
+          1.0
+        ],
+        "n_tasks": 35,
+        "n_records": 420,
+        "n_unparseable": 1,
+        "n_truncated": 0,
+        "n_correct": 418,
+        "n_stale": 0,
+        "n_other_wrong": 1
+      },
+      "C": {
+        "accuracy": 0.6595238095238095,
+        "ci95": [
+          0.5285714285714286,
+          0.7857142857142857
+        ],
+        "n_tasks": 35,
+        "n_records": 420,
+        "n_unparseable": 3,
+        "n_truncated": 0,
+        "n_correct": 277,
+        "n_stale": 90,
+        "n_other_wrong": 50
+      }
+    },
+    "repeat_agreement": 0.6952380952380952,
+    "B_minus_A": {
+      "gap": 0.330952380952381,
+      "ci95": [
+        0.20714285714285718,
+        0.4642857142857143
+      ]
+    },
+    "C_minus_A": {
+      "gap": -0.004761904761904745,
+      "ci95": [
+        -0.030952380952380953,
+        0.01904761904761909
+      ]
+    }
+  },
+  "per_category_B_minus_A": {
+    "deepseek-v4.1-flash": {
+      "autoscaling": {
+        "B_minus_A": 0.2857,
+        "n_tasks": 7,
+        "n_shared": 7
+      },
+      "billing_cost": {
+        "B_minus_A": 0.3333,
+        "n_tasks": 4,
+        "n_shared": 4
+      },
+      "quotas_limits": {
+        "B_minus_A": 0.1852,
+        "n_tasks": 9,
+        "n_shared": 9
+      },
+      "recent_changes": {
+        "B_minus_A": 0.6667,
+        "n_tasks": 6,
+        "n_shared": 6
+      },
+      "timeouts_retries": {
+        "B_minus_A": 0.0741,
+        "n_tasks": 9,
+        "n_shared": 9
+      }
+    },
+    "glm-5.4": {
+      "autoscaling": {
+        "B_minus_A": 0.2857,
+        "n_tasks": 7,
+        "n_shared": 7
+      },
+      "billing_cost": {
+        "B_minus_A": 0.5833,
+        "n_tasks": 4,
+        "n_shared": 4
+      },
+      "quotas_limits": {
+        "B_minus_A": 0.2963,
+        "n_tasks": 9,
+        "n_shared": 9
+      },
+      "recent_changes": {
+        "B_minus_A": 0.9444,
+        "n_tasks": 6,
+        "n_shared": 6
+      },
+      "timeouts_retries": {
+        "B_minus_A": 0.4074,
+        "n_tasks": 9,
+        "n_shared": 9
+      }
+    },
+    "inkling-2-small": {
+      "autoscaling": {
+        "B_minus_A": 0.2857,
+        "n_tasks": 7,
+        "n_shared": 7
+      },
+      "billing_cost": {
+        "B_minus_A": 0.25,
+        "n_tasks": 4,
+        "n_shared": 4
+      },
+      "quotas_limits": {
+        "B_minus_A": 0.1481,
+        "n_tasks": 9,
+        "n_shared": 9
+      },
+      "recent_changes": {
+        "B_minus_A": 0.8333,
+        "n_tasks": 6,
+        "n_shared": 6
+      },
+      "timeouts_retries": {
+        "B_minus_A": 0.037,
+        "n_tasks": 9,
+        "n_shared": 9
+      }
+    },
+    "kimi-k3.1-pro": {
+      "autoscaling": {
+        "B_minus_A": 0.3333,
+        "n_tasks": 7,
+        "n_shared": 7
+      },
+      "billing_cost": {
+        "B_minus_A": 0.3333,
+        "n_tasks": 4,
+        "n_shared": 4
+      },
+      "quotas_limits": {
+        "B_minus_A": 0.1852,
+        "n_tasks": 9,
+        "n_shared": 9
+      },
+      "recent_changes": {
+        "B_minus_A": 0.8889,
+        "n_tasks": 6,
+        "n_shared": 6
+      },
+      "timeouts_retries": {
+        "B_minus_A": 0.0,
+        "n_tasks": 9,
+        "n_shared": 9
+      }
+    },
+    "pooled": {
+      "autoscaling": {
+        "B_minus_A": 0.2976,
+        "n_tasks": 7,
+        "n_shared": 7
+      },
+      "billing_cost": {
+        "B_minus_A": 0.375,
+        "n_tasks": 4,
+        "n_shared": 4
+      },
+      "quotas_limits": {
+        "B_minus_A": 0.2037,
+        "n_tasks": 9,
+        "n_shared": 9
+      },
+      "recent_changes": {
+        "B_minus_A": 0.8333,
+        "n_tasks": 6,
+        "n_shared": 6
+      },
+      "timeouts_retries": {
+        "B_minus_A": 0.1296,
+        "n_tasks": 9,
+        "n_shared": 9
+      }
+    }
+  },
+  "baseline_random": 0.14857142857142855,
+  "dry_run": false
+}

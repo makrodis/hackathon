@@ -1,0 +1,454 @@
+{
+  "n_records": 1260,
+  "n_ok": 1260,
+  "n_error": 0,
+  "n_timeout": 0,
+  "n_repeats": 3,
+  "has_stale": true,
+  "models": {
+    "deepseek-v4.1-flash": {
+      "conditions": {
+        "A": {
+          "accuracy": 0.45714285714285713,
+          "ci95": [
+            0.3238095238095238,
+            0.6
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 13,
+          "n_truncated": 13,
+          "n_correct": 48,
+          "n_stale": 13,
+          "n_other_wrong": 31
+        },
+        "B": {
+          "accuracy": 0.9714285714285714,
+          "ci95": [
+            0.9142857142857143,
+            1.0
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 102,
+          "n_stale": 0,
+          "n_other_wrong": 3
+        },
+        "C": {
+          "accuracy": 0.47619047619047616,
+          "ci95": [
+            0.3238095238095238,
+            0.638095238095238
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 11,
+          "n_truncated": 11,
+          "n_correct": 50,
+          "n_stale": 12,
+          "n_other_wrong": 32
+        }
+      },
+      "repeat_agreement": 0.8666666666666667,
+      "B_minus_A": {
+        "gap": 0.5142857142857142,
+        "ci95": [
+          0.37142857142857144,
+          0.6571428571428571
+        ]
+      },
+      "C_minus_A": {
+        "gap": 0.019047619047619035,
+        "ci95": [
+          -0.05714285714285716,
+          0.10476190476190483
+        ]
+      }
+    },
+    "glm-5.4": {
+      "conditions": {
+        "A": {
+          "accuracy": 0.26666666666666666,
+          "ci95": [
+            0.14285714285714285,
+            0.3904761904761905
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 8,
+          "n_truncated": 0,
+          "n_correct": 28,
+          "n_stale": 26,
+          "n_other_wrong": 43
+        },
+        "B": {
+          "accuracy": 0.9142857142857143,
+          "ci95": [
+            0.8285714285714285,
+            0.9809523809523809
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 4,
+          "n_truncated": 0,
+          "n_correct": 96,
+          "n_stale": 0,
+          "n_other_wrong": 5
+        },
+        "C": {
+          "accuracy": 0.2857142857142857,
+          "ci95": [
+            0.1619047619047619,
+            0.41904761904761906
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 10,
+          "n_truncated": 0,
+          "n_correct": 30,
+          "n_stale": 27,
+          "n_other_wrong": 38
+        }
+      },
+      "repeat_agreement": 0.8380952380952381,
+      "B_minus_A": {
+        "gap": 0.6476190476190475,
+        "ci95": [
+          0.5142857142857142,
+          0.7904761904761904
+        ]
+      },
+      "C_minus_A": {
+        "gap": 0.019047619047619035,
+        "ci95": [
+          -0.05714285714285716,
+          0.10476190476190478
+        ]
+      }
+    },
+    "inkling-2-small": {
+      "conditions": {
+        "A": {
+          "accuracy": 0.5523809523809524,
+          "ci95": [
+            0.4,
+            0.7047619047619048
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 58,
+          "n_stale": 8,
+          "n_other_wrong": 39
+        },
+        "B": {
+          "accuracy": 0.9809523809523809,
+          "ci95": [
+            0.9428571428571428,
+            1.0
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 103,
+          "n_stale": 0,
+          "n_other_wrong": 2
+        },
+        "C": {
+          "accuracy": 0.5714285714285714,
+          "ci95": [
+            0.42857142857142855,
+            0.7142857142857143
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 60,
+          "n_stale": 14,
+          "n_other_wrong": 31
+        }
+      },
+      "repeat_agreement": 0.8761904761904762,
+      "B_minus_A": {
+        "gap": 0.4285714285714285,
+        "ci95": [
+          0.2761904761904761,
+          0.5809523809523809
+        ]
+      },
+      "C_minus_A": {
+        "gap": 0.01904761904761898,
+        "ci95": [
+          -0.03809523809523807,
+          0.07619047619047625
+        ]
+      }
+    },
+    "kimi-k3.1-pro": {
+      "conditions": {
+        "A": {
+          "accuracy": 0.5714285714285714,
+          "ci95": [
+            0.4095238095238095,
+            0.7142857142857143
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 60,
+          "n_stale": 11,
+          "n_other_wrong": 34
+        },
+        "B": {
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 105,
+          "n_stale": 0,
+          "n_other_wrong": 0
+        },
+        "C": {
+          "accuracy": 0.5619047619047619,
+          "ci95": [
+            0.4095238095238095,
+            0.7142857142857143
+          ],
+          "n_tasks": 35,
+          "n_records": 105,
+          "n_unparseable": 0,
+          "n_truncated": 0,
+          "n_correct": 59,
+          "n_stale": 12,
+          "n_other_wrong": 34
+        }
+      },
+      "repeat_agreement": 0.8952380952380953,
+      "B_minus_A": {
+        "gap": 0.4285714285714286,
+        "ci95": [
+          0.2857142857142857,
+          0.5904761904761905
+        ]
+      },
+      "C_minus_A": {
+        "gap": -0.00952380952380949,
+        "ci95": [
+          -0.05714285714285716,
+          0.038095238095238126
+        ]
+      }
+    }
+  },
+  "pooled": {
+    "conditions": {
+      "A": {
+        "accuracy": 0.46190476190476193,
+        "ci95": [
+          0.3357142857142857,
+          0.5880952380952381
+        ],
+        "n_tasks": 35,
+        "n_records": 420,
+        "n_unparseable": 21,
+        "n_truncated": 13,
+        "n_correct": 194,
+        "n_stale": 58,
+        "n_other_wrong": 147
+      },
+      "B": {
+        "accuracy": 0.9666666666666667,
+        "ci95": [
+          0.9333333333333333,
+          0.9928571428571429
+        ],
+        "n_tasks": 35,
+        "n_records": 420,
+        "n_unparseable": 4,
+        "n_truncated": 0,
+        "n_correct": 406,
+        "n_stale": 0,
+        "n_other_wrong": 10
+      },
+      "C": {
+        "accuracy": 0.4738095238095238,
+        "ci95": [
+          0.3404761904761905,
+          0.6047619047619047
+        ],
+        "n_tasks": 35,
+        "n_records": 420,
+        "n_unparseable": 21,
+        "n_truncated": 11,
+        "n_correct": 199,
+        "n_stale": 65,
+        "n_other_wrong": 135
+      }
+    },
+    "repeat_agreement": 0.580952380952381,
+    "B_minus_A": {
+      "gap": 0.5047619047619047,
+      "ci95": [
+        0.3857142857142857,
+        0.6333333333333333
+      ]
+    },
+    "C_minus_A": {
+      "gap": 0.011904761904761862,
+      "ci95": [
+        -0.019047619047619035,
+        0.04999999999999999
+      ]
+    }
+  },
+  "per_category_B_minus_A": {
+    "deepseek-v4.1-flash": {
+      "federal_tax": {
+        "B_minus_A": 0.5926,
+        "n_tasks": 9,
+        "n_shared": 9
+      },
+      "medical_coding": {
+        "B_minus_A": 0.8,
+        "n_tasks": 5,
+        "n_shared": 5
+      },
+      "social_insurance": {
+        "B_minus_A": 0.7083,
+        "n_tasks": 8,
+        "n_shared": 8
+      },
+      "stable_control": {
+        "B_minus_A": 0.037,
+        "n_tasks": 9,
+        "n_shared": 9
+      },
+      "state_labor": {
+        "B_minus_A": 0.6667,
+        "n_tasks": 4,
+        "n_shared": 4
+      }
+    },
+    "glm-5.4": {
+      "federal_tax": {
+        "B_minus_A": 0.7778,
+        "n_tasks": 9,
+        "n_shared": 9
+      },
+      "medical_coding": {
+        "B_minus_A": 0.7333,
+        "n_tasks": 5,
+        "n_shared": 5
+      },
+      "social_insurance": {
+        "B_minus_A": 1.0,
+        "n_tasks": 8,
+        "n_shared": 8
+      },
+      "stable_control": {
+        "B_minus_A": 0.1481,
+        "n_tasks": 9,
+        "n_shared": 9
+      },
+      "state_labor": {
+        "B_minus_A": 0.6667,
+        "n_tasks": 4,
+        "n_shared": 4
+      }
+    },
+    "inkling-2-small": {
+      "federal_tax": {
+        "B_minus_A": 0.4815,
+        "n_tasks": 9,
+        "n_shared": 9
+      },
+      "medical_coding": {
+        "B_minus_A": 0.6667,
+        "n_tasks": 5,
+        "n_shared": 5
+      },
+      "social_insurance": {
+        "B_minus_A": 0.5417,
+        "n_tasks": 8,
+        "n_shared": 8
+      },
+      "stable_control": {
+        "B_minus_A": 0.0,
+        "n_tasks": 9,
+        "n_shared": 9
+      },
+      "state_labor": {
+        "B_minus_A": 0.75,
+        "n_tasks": 4,
+        "n_shared": 4
+      }
+    },
+    "kimi-k3.1-pro": {
+      "federal_tax": {
+        "B_minus_A": 0.4074,
+        "n_tasks": 9,
+        "n_shared": 9
+      },
+      "medical_coding": {
+        "B_minus_A": 0.8667,
+        "n_tasks": 5,
+        "n_shared": 5
+      },
+      "social_insurance": {
+        "B_minus_A": 0.5833,
+        "n_tasks": 8,
+        "n_shared": 8
+      },
+      "stable_control": {
+        "B_minus_A": 0.037,
+        "n_tasks": 9,
+        "n_shared": 9
+      },
+      "state_labor": {
+        "B_minus_A": 0.5,
+        "n_tasks": 4,
+        "n_shared": 4
+      }
+    },
+    "pooled": {
+      "federal_tax": {
+        "B_minus_A": 0.5648,
+        "n_tasks": 9,
+        "n_shared": 9
+      },
+      "medical_coding": {
+        "B_minus_A": 0.7667,
+        "n_tasks": 5,
+        "n_shared": 5
+      },
+      "social_insurance": {
+        "B_minus_A": 0.7083,
+        "n_tasks": 8,
+        "n_shared": 8
+      },
+      "stable_control": {
+        "B_minus_A": 0.0556,
+        "n_tasks": 9,
+        "n_shared": 9
+      },
+      "state_labor": {
+        "B_minus_A": 0.6458,
+        "n_tasks": 4,
+        "n_shared": 4
+      }
+    }
+  },
+  "baseline_random": 0.057142857142857155,
+  "dry_run": false
+}
