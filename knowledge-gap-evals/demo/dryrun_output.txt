@@ -1,0 +1,127 @@
+=== 1/3 validate ===
+  [coding] coding-001: ref=134w ctrl=130w type=exact cat=runtime_semantics
+  [coding] coding-002: ref=130w ctrl=130w type=choice cat=runtime_semantics
+  [coding] coding-003: ref=121w ctrl=122w type=choice cat=runtime_semantics
+  [coding] coding-004: ref=118w ctrl=118w type=choice cat=runtime_semantics
+  [coding] coding-005: ref=116w ctrl=118w type=choice cat=runtime_semantics
+  [coding] coding-006: ref=139w ctrl=130w type=choice cat=runtime_semantics
+  [coding] coding-007: ref=116w ctrl=118w type=exact cat=runtime_semantics
+  [coding] coding-008: ref=108w ctrl=118w type=choice cat=runtime_semantics
+  [coding] coding-009: ref=118w ctrl=118w type=choice cat=runtime_semantics
+  [coding] coding-010: ref=131w ctrl=130w type=choice cat=numeric_array_semantics
+  [coding] coding-011: ref=128w ctrl=127w type=exact cat=numeric_array_semantics
+  [coding] coding-012: ref=133w ctrl=130w type=exact cat=numeric_array_semantics
+  [coding] coding-013: ref=122w ctrl=122w type=exact cat=numeric_array_semantics
+  [coding] coding-014: ref=122w ctrl=122w type=choice cat=numeric_array_semantics
+  [coding] coding-015: ref=123w ctrl=123w type=exact cat=dataframe_defaults
+  [coding] coding-016: ref=112w ctrl=118w type=number cat=dataframe_defaults
+  [coding] coding-017: ref=108w ctrl=118w type=choice cat=dataframe_defaults
+  [coding] coding-018: ref=120w ctrl=120w type=number cat=dataframe_defaults
+  [coding] coding-019: ref=117w ctrl=118w type=exact cat=dataframe_defaults
+  [coding] coding-020: ref=109w ctrl=118w type=exact cat=dataframe_defaults
+  [coding] coding-021: ref=110w ctrl=118w type=exact cat=dataframe_defaults
+  [coding] coding-022: ref=118w ctrl=118w type=exact cat=dataframe_defaults
+  [coding] coding-023: ref=100w ctrl=118w type=choice cat=framework_migration
+  [coding] coding-024: ref=112w ctrl=118w type=choice cat=framework_migration
+  [coding] coding-025: ref=115w ctrl=118w type=choice cat=framework_migration
+  [coding] coding-026: ref=103w ctrl=118w type=choice cat=framework_migration
+  [coding] coding-027: ref=108w ctrl=118w type=choice cat=framework_migration
+  [coding] coding-028: ref=116w ctrl=118w type=number cat=framework_migration
+  [coding] coding-029: ref=103w ctrl=118w type=choice cat=framework_migration
+  [coding] coding-030: ref=96w ctrl=118w type=number cat=deprecation_removal
+  [coding] coding-031: ref=90w ctrl=118w type=exact cat=deprecation_removal
+  [coding] coding-032: ref=107w ctrl=118w type=exact cat=deprecation_removal
+  [coding] coding-033: ref=118w ctrl=118w type=choice cat=deprecation_removal
+  [coding] coding-034: ref=99w ctrl=118w type=exact cat=deprecation_removal
+  [coding] coding-035: ref=91w ctrl=118w type=choice cat=deprecation_removal
+validate[coding]: 35 tasks, 0 errors, 0 warnings
+  [example] example-001: ref=123w ctrl=140w type=choice cat=factual_recall
+  [example] example-002: ref=123w ctrl=140w type=number cat=quantitative
+  [example] example-003: ref=137w ctrl=140w type=exact cat=terminology
+validate[example]: 3 tasks, 0 errors, 0 warnings
+  [open] open-001: ref=121w ctrl=124w type=number cat=federal_tax
+  [open] open-002: ref=113w ctrl=124w type=number cat=federal_tax
+  [open] open-003: ref=109w ctrl=124w type=number cat=federal_tax
+  [open] open-004: ref=106w ctrl=124w type=number cat=social_insurance
+  [open] open-005: ref=112w ctrl=124w type=number cat=social_insurance
+  [open] open-006: ref=106w ctrl=124w type=number cat=social_insurance
+  [open] open-007: ref=112w ctrl=124w type=number cat=social_insurance
+  [open] open-008: ref=98w ctrl=124w type=exact cat=medical_coding
+  [open] open-009: ref=111w ctrl=124w type=exact cat=medical_coding
+  [open] open-010: ref=107w ctrl=124w type=number cat=state_labor
+  [open] open-011: ref=104w ctrl=124w type=number cat=stable_control
+  [open] open-012: ref=109w ctrl=124w type=exact cat=stable_control
+  [open] open-013: ref=111w ctrl=124w type=number cat=federal_tax
+  [open] open-014: ref=119w ctrl=124w type=number cat=federal_tax
+  [open] open-015: ref=102w ctrl=124w type=number cat=federal_tax
+  [open] open-016: ref=94w ctrl=124w type=number cat=federal_tax
+  [open] open-017: ref=97w ctrl=124w type=number cat=federal_tax
+  [open] open-018: ref=102w ctrl=124w type=number cat=federal_tax
+  [open] open-019: ref=98w ctrl=124w type=number cat=social_insurance
+  [open] open-020: ref=107w ctrl=124w type=number cat=social_insurance
+  [open] open-021: ref=103w ctrl=124w type=number cat=social_insurance
+  [open] open-022: ref=91w ctrl=124w type=number cat=social_insurance
+  [open] open-023: ref=99w ctrl=124w type=exact cat=medical_coding
+  [open] open-024: ref=89w ctrl=124w type=exact cat=medical_coding
+  [open] open-025: ref=95w ctrl=124w type=exact cat=medical_coding
+  [open] open-026: ref=119w ctrl=124w type=number cat=state_labor
+  [open] open-027: ref=117w ctrl=124w type=number cat=state_labor
+  [open] open-028: ref=134w ctrl=133w type=number cat=state_labor
+  [open] open-029: ref=112w ctrl=124w type=number cat=stable_control
+  [open] open-030: ref=105w ctrl=124w type=number cat=stable_control
+  [open] open-031: ref=101w ctrl=124w type=number cat=stable_control
+  [open] open-032: ref=116w ctrl=124w type=number cat=stable_control
+  [open] open-033: ref=113w ctrl=124w type=number cat=stable_control
+  [open] open-034: ref=136w ctrl=137w type=exact cat=stable_control
+  [open] open-035: ref=86w ctrl=124w type=number cat=stable_control
+validate[open]: 35 tasks, 0 errors, 0 warnings
+  [systems] systems-001: ref=118w ctrl=133w type=number cat=autoscaling
+  [systems] systems-002: ref=113w ctrl=133w type=number cat=autoscaling
+  [systems] systems-003: ref=123w ctrl=133w type=number cat=autoscaling
+  [systems] systems-004: ref=97w ctrl=93w type=number cat=autoscaling
+  [systems] systems-005: ref=121w ctrl=133w type=number cat=autoscaling
+  [systems] systems-006: ref=113w ctrl=133w type=number cat=autoscaling
+  [systems] systems-007: ref=97w ctrl=93w type=number cat=autoscaling
+  [systems] systems-008: ref=100w ctrl=93w type=number cat=quotas_limits
+  [systems] systems-009: ref=91w ctrl=92w type=number cat=quotas_limits
+  [systems] systems-010: ref=105w ctrl=93w type=number cat=quotas_limits
+  [systems] systems-011: ref=112w ctrl=93w type=number cat=quotas_limits
+  [systems] systems-012: ref=104w ctrl=93w type=choice cat=quotas_limits
+  [systems] systems-013: ref=90w ctrl=89w type=choice cat=quotas_limits
+  [systems] systems-014: ref=99w ctrl=93w type=choice cat=quotas_limits
+  [systems] systems-015: ref=99w ctrl=93w type=number cat=quotas_limits
+  [systems] systems-016: ref=91w ctrl=92w type=number cat=quotas_limits
+  [systems] systems-017: ref=100w ctrl=93w type=choice cat=timeouts_retries
+  [systems] systems-018: ref=96w ctrl=93w type=choice cat=timeouts_retries
+  [systems] systems-019: ref=87w ctrl=89w type=choice cat=timeouts_retries
+  [systems] systems-020: ref=103w ctrl=93w type=choice cat=timeouts_retries
+  [systems] systems-021: ref=88w ctrl=89w type=number cat=timeouts_retries
+  [systems] systems-022: ref=85w ctrl=89w type=number cat=timeouts_retries
+  [systems] systems-023: ref=88w ctrl=89w type=number cat=timeouts_retries
+  [systems] systems-024: ref=91w ctrl=92w type=choice cat=timeouts_retries
+  [systems] systems-026: ref=91w ctrl=92w type=number cat=timeouts_retries
+  [systems] systems-027: ref=92w ctrl=92w type=number cat=billing_cost
+  [systems] systems-028: ref=106w ctrl=93w type=number cat=billing_cost
+  [systems] systems-029: ref=92w ctrl=92w type=number cat=billing_cost
+  [systems] systems-030: ref=90w ctrl=89w type=choice cat=billing_cost
+  [systems] systems-031: ref=93w ctrl=93w type=choice cat=recent_changes
+  [systems] systems-032: ref=93w ctrl=93w type=choice cat=recent_changes
+  [systems] systems-033: ref=97w ctrl=93w type=number cat=recent_changes
+  [systems] systems-034: ref=85w ctrl=89w type=number cat=recent_changes
+  [systems] systems-035: ref=86w ctrl=89w type=choice cat=recent_changes
+  [systems] systems-036: ref=89w ctrl=89w type=choice cat=recent_changes
+validate[systems]: 35 tasks, 0 errors, 0 warnings
+=== 2/3 run ===
+*** DRY RUN — MOCK MODEL, results are not real ***
+[coding] 0 calls (315 done, resumable). Budget $60; spent $0.0000.
+[example] 0 calls (27 done, resumable). Budget $60; spent $0.0000.
+[open] 0 calls (315 done, resumable). Budget $60; spent $0.0000.
+[systems] 0 calls (315 done, resumable). Budget $60; spent $0.0000.
+All done. 0 new records -> /Users/markusbeasley/Documents/School/random_cs/hackathon/knowledge-gap-evals/results/dryrun/<suite>/raw.jsonl
+=== 3/3 analyze ===
+[coding] 315 records -> /Users/markusbeasley/Documents/School/random_cs/hackathon/knowledge-gap-evals/results/dryrun/coding/summary.{json,md}, main_chart.png
+[example] 27 records -> /Users/markusbeasley/Documents/School/random_cs/hackathon/knowledge-gap-evals/results/dryrun/example/summary.{json,md}, main_chart.png
+[open] 315 records -> /Users/markusbeasley/Documents/School/random_cs/hackathon/knowledge-gap-evals/results/dryrun/open/summary.{json,md}, main_chart.png
+[systems] 315 records -> /Users/markusbeasley/Documents/School/random_cs/hackathon/knowledge-gap-evals/results/dryrun/systems/summary.{json,md}, main_chart.png
+combined -> /Users/markusbeasley/Documents/School/random_cs/hackathon/knowledge-gap-evals/results/dryrun/summary.md, /Users/markusbeasley/Documents/School/random_cs/hackathon/knowledge-gap-evals/results/dryrun/summary.json, /Users/markusbeasley/Documents/School/random_cs/hackathon/knowledge-gap-evals/results/dryrun/headline.json, /Users/markusbeasley/Documents/School/random_cs/hackathon/knowledge-gap-evals/results/dryrun/main_chart.png
+Done (DRY RUN — MOCK DATA). See results/dryrun/summary.md
